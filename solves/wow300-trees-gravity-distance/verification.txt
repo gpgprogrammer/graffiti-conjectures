@@ -1,10 +1,10 @@
 VERIFICATION RECORD — Graffiti WoW 300: for trees, (mean distance)(mean gravity) <= n-1
-date: 2026-12-02T17:30:58-05:00
+date: 2026-12-02T18:16:44-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 300, p.80; gravity matrix defined in conjecture 348, p.84
 main theorem(s): WoW300.result, WoW300.wow300, WoW300.wow300_any_normalisation
 
 GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
-  notes: Re-audit 2026-12-02: gravity matches conj. 348; ordered/unordered pair averaging equivalent for distance; n(n-1) mean-gravity denominator is the strongest reading (implies n^2 reading); n>=2 excludes only undefined K1; K2 (equality), P3, K1,3, P4 hand-checked.
+  notes: Re-audit 2026-12-02: gravity matches conj. 348; ordered/unordered pair averaging equivalent for distance; n(n-1) mean-gravity denominator is the strongest reading (implies n^2 reading); n>=2 excludes only undefined K1; K2 (equality), P3, K1,3, P4 hand-checked. | 2026-12-02: header comments expanded after ChatGPT cross-model review (connectedness convention quoted from WoW p.2 / normalisation / n>=2 notes); the spec statement itself is unchanged.
 GATE 2 (clean build, zero errors/warnings/sorry): PASS
   toolchain: leanprover/lean4:v4.37.0-rc1
   lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
@@ -27,8 +27,8 @@ GATE 4 (independent exact verify.py): PASS
 OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  c50f833b63674f2186933054fb47adbfbe0cc851c2e9401b31cdd8d267000f45  Proof.lean
-  c2a19deda0ea6b75bff3a0c89cfab855a54a12f0ce57737d81f671f9f2252135  Spec.lean
+  72b7f64edfc0774b1f86ff4199f871d590a9a6e5c8507f34684deb7e61c14f41  Proof.lean
+  cb8ace69a1b5eedce7bcf7ac4ede8037b2376ce86c61acf014b7ad4e312188a5  Spec.lean
   3b12e8b208775e7070a4b8e1b5b9b115dfd5bac00a9d03b46156906909f01b96  verify.py
   7b3a3056b3c43e52bbd276a5d8d9f6a5aa9d03176ba0cfa3c23d40c669311d86  verify_output.txt
   c4bc4221e87535c3122bfa5607bfbb4fc15d2f39f393f93ff5ba1a4633dd7982  source_page80.png

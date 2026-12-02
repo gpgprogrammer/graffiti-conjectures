@@ -98,12 +98,13 @@ instance : DecidableRel G.Adj := fun i j => by
   unfold G; exact inferInstanceAs (Decidable (_ ∧ _))
 
 set_option linter.unusedVariables false in
-/-- The statement proved in Proof.lean as `WoW827.wow827_false`. -/
+/-- The statement proved in Proof.lean as `WoW827.wow827_witness`. -/
 def spec : Prop :=
-  ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
+  (¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
       2 ≤ Fintype.card V → H.Connected →
-        (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H
-
+        (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H) ∧
+    (G.Connected ∧ 2 ≤ Fintype.card (Fin 11) ∧
+      (avgDualDegree G + nPos G : ℝ) < (G.chromaticNumber.toNat : ℝ))
 end WoW827
 \end{Verbatim}
 Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.

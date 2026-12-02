@@ -4,6 +4,8 @@
   Gravity(u,v) = deg(u) deg(v) / ((n - 1) dist(u,v))  (WoW p. 84, conj. 348), u ≠ v.
   Means over ordered pairs of distinct vertices; `wow300_any_normalisation` covers every
   denominator >= n(n-1) (e.g. the mean entry of the n×n gravity / distance matrices).
+  The n(n-1) normalisation used in `spec` gives the largest left-hand side, i.e. the strongest reading.
+  n >= 2: for the one-vertex tree both means are averages over an empty set (undefined in the source).
 -/
 import Mathlib
 

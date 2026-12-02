@@ -167,19 +167,35 @@ theorem wow827_false :
   linarith [G_violates]
 
 
-set_option linter.unusedVariables false in
-/-- The statement proved in Proof.lean as `WoW827.wow827_false`. -/
-def spec : Prop :=
-  ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
+/-- **WoW 827 is false, witnessed by this specific graph.** The conjecture fails for some connected
+graph on at least two vertices, and the 11-vertex graph `G` (K₈ and K₃ joined by one edge) is such a
+graph: it is connected and χ(G) = 8 > avgDualDegree G + nPos G. -/
+theorem wow827_witness :
+    (¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
       2 ≤ Fintype.card V → H.Connected →
-        (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H
+        (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H) ∧
+    (G.Connected ∧ 2 ≤ Fintype.card (Fin 11) ∧
+      (avgDualDegree G + nPos G : ℝ) < (G.chromaticNumber.toNat : ℝ)) := by
+  exact ⟨wow827_false, G_connected, by simp, G_violates⟩
+
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW827.wow827_witness`. -/
+def spec : Prop :=
+  (¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
+      2 ≤ Fintype.card V → H.Connected →
+        (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H) ∧
+    (G.Connected ∧ 2 ≤ Fintype.card (Fin 11) ∧
+      (avgDualDegree G + nPos G : ℝ) < (G.chromaticNumber.toNat : ℝ))
 
 /-- `Spec.lean`'s statement, proved. -/
 theorem result : spec := by
   unfold spec
-  exact wow827_false
+  exact wow827_witness
 
 end WoW827
 #print axioms WoW827.wow827_false
+
+#print axioms WoW827.wow827_witness
 
 #print axioms WoW827.result

@@ -1,10 +1,10 @@
 VERIFICATION RECORD — Graffiti WoW 827 is false: chromatic number > average dual degree + number of positive eigenvalues for K8–K3 (one bridge), 11 vertices
-date: 2026-12-02T17:31:47-05:00
+date: 2026-12-02T18:17:25-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 827, p.159; dual degree per Brewster-Dinneen-Faber, Discrete Math. 147 (1995) glossary
-main theorem(s): WoW827.result, WoW827.wow827_false, WoW827.G_violates, WoW827.G_connected, WoW827.G_nPos_le, WoW827.G_avgDual, WoW827.G_chromaticNumber
+main theorem(s): WoW827.result, WoW827.wow827_witness, WoW827.wow827_false, WoW827.G_violates
 
 GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL
-  notes: Re-audit 2026-12-02: spec is exactly the negation of the conjecture over connected graphs with n>=2 (K1 undefined); chromaticNumber.toNat correct on finite V; dual degree = mean neighbour degree; nPos counts with multiplicity; average dual degree of the witness = 131/22 matches source.
+  notes: Re-audit after ChatGPT cross-model review: spec now = (negation of conjecture over connected graphs, n>=2) AND (the explicit 11-vertex graph G = K8 + K3 + bridge 0-8 is connected, has >= 2 vertices, and avgDualDegree G + nPos G < chi(G)). G encoding checked edge by edge (32 edges); avgDualDegree G = 131/22 confirmed by hand; toNat of chromatic number exact on finite graphs.
 GATE 2 (clean build, zero errors/warnings/sorry): PASS
   toolchain: leanprover/lean4:v4.37.0-rc1
   lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
@@ -12,8 +12,10 @@ GATE 2 (clean build, zero errors/warnings/sorry): PASS
   command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wow827-chromatic-dualdegree-counterexample/Proof.lean
   compiler output:
     'WoW827.wow827_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW827.wow827_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
     'WoW827.result' depends on axioms: [propext, Classical.choice, Quot.sound]
 GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
 GATE 4 (independent exact verify.py): PASS
@@ -25,8 +27,8 @@ GATE 4 (independent exact verify.py): PASS
 OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  a86053926de8d7bc37a2226594ce38b16329cc33d23d47d088b0eab6a325d3ff  Proof.lean
-  40f9c37e64c535ddc93445463da9f2ea467cc90f90ac8bc04c0d1ec83b8479ef  Spec.lean
+  ffc41f13f1ae7c4bc26e9627af927aff148fe74c97b8074e81f7204450114911  Proof.lean
+  eeae2c34a1544975dc710487a44d9b73c1be2109797c2c84c9f68e78696274f5  Spec.lean
   ff2778217a5d2275963cd0688396a02e311ce111d55068e7b4e45b840d360a81  verify.py
   bed5f14ad45d3d51f945612609e70ec87a9b3c8bd4ccd62708d17e91490158db  verify_output.txt
   38c93c8d2a643da19b44d58647f9e5552efd39deeabe7213dc1a10df31a56e48  source_page159.png

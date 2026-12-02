@@ -14,7 +14,7 @@ Original statement by S. Fajtlowicz in *Written on the Wall (Graffiti conjecture
 
 ## Verification
 
-Blind statement-fidelity audit passed. Lean 4.37.0-rc1 accepted `Proof.lean` with zero warnings (`-DwarningAsError=true`) using Mathlib `None`.
+Blind statement-fidelity audit passed. Lean 4.37.0-rc1 accepted `Proof.lean` with zero warnings (`-DwarningAsError=true`) using Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
 
 ```text
 'WoW271.wow271' depends on axioms: [propext, Classical.choice, Quot.sound]

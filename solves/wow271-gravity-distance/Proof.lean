@@ -7,7 +7,9 @@
   and deg(u) deg(v) / ((n-1) d(u,v)) otherwise.
   G connected. "Mean" is ambiguous: over the n(n-1) ordered pairs of distinct vertices, or over
   all n^2 matrix entries. `wow271` uses the first; `wow271_any_normalisation` covers every
-  denominator >= n(n-1), so both readings (and mixed ones) are included.
+  denominator >= n(n-1), so both readings (and mixed ones) are included. The n(n-1) reading in `spec`
+  gives the largest left-hand side, i.e. the strongest statement.
+  n >= 2: for one vertex the means are averages over an empty set (undefined in the source).
 -/
 import Mathlib
 
