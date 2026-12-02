@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Total domination of trees and the annihilation number of the complement (342)}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: E. DeLaViña (Graffiti.pc), \emph{Written on the Wall II (Graffiti.pc conjectures)}, conjecture 342 (Feb 2009).}}
+\begin{abstract}
+Corollary of the catalogue's proven conjecture 332 (γt $\leq$ (n+i)/2) and A(T) $\geq$ $\lfloor$n/2$\rfloor$.
+\end{abstract}
+
+\textbf{Statement} (WoW II catalogue, uhd.edu, conj. 342, announced Feb. 18, 2009, batch "Upper bounds on Total Domination
+number γt of a Tree", status OPEN):
+\begin{quote}\itshape If T is a tree on n > 2 vertices, then γt $\leq$ A(T) + $\lceil$half of number of isolates of $\langle$S(T)$\rangle$$\rceil$, where S(T) is the set of support vertices of T.\end{quote}
+Definitions (catalogue definitions 31, 89, 94, 107, 115): T is the complement. A(G) is the annihilation number, the
+largest k such that the k smallest degrees sum to at most |E(G)|. γt is the total domination number. A support vertex is one
+adjacent to a leaf. "Isolates of $\langle$S$\rangle$" are the vertices of degree 0 in the subgraph induced by S.
+
+\textbf{Theorem A} (= WoW II conjecture 332, already marked PROVEN in the catalogue; refines Chellali–Haynes γt $\leq$ (n+s)/2). For every tree T with n >= 3,
+  γt(T) <= (n + i(T))/2,  where i(T) = number of support vertices with no support neighbour (isolates of $\langle$S$\rangle$).
+\textbf{Lemma B.} For every tree T on n vertices, A(T) >= $\lfloor$n/2$\rfloor$.
+\textbf{Corollary (WoW II 342).} γt(T) <= $\lfloor$(n+i)/2$\rfloor$ <= $\lfloor$n/2$\rfloor$ + $\lceil$i/2$\rceil$ <= A(T) + $\lceil$i/2$\rceil$. $\blacksquare$
+
+\textbf{Proof of Lemma B.} Let k = $\lfloor$n/2$\rfloor$. The degrees of T are n-1-d\_v, and |E(T)| = C(n,2) - (n-1). The k smallest degrees of T
+sum to k(n-1) - S\_k, where S\_k is the sum of the k largest degrees of T. Since the k largest of the n degrees average at
+least the overall average 2(n-1)/n, S\_k >= 2k(n-1)/n. So the sum is <= k(n-1)(n-2)/n <= (n-1)(n-2)/2 = |E(T)|, using
+k <= n/2. Hence A(T) >= k.
+
+\textbf{Proof of Theorem A} (induction on n). Trees with diameter <= 3 are stars (γt = 2, i = 1, n >= 3) and double stars
+(γt = 2, i = 0, n >= 4), and both satisfy the bound. Let diam(T) >= 4 and take a longest path v0 v1 v2 v3 v4 … . By
+maximality, every child of v2 (rooting at the far end) is a leaf or a support whose other neighbours are leaves.
+Write T' for the reduced tree. If n' <= 2 then n <= 8, and those cases are covered by the exact check below. Each rule shows
+γt(T) <= γt(T') + k with (n'-n) + 2k + (i(T')-i(T)) <= 0, so the bound passes from T' to T.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{R1.} Some support u has >= 2 leaves. Delete one leaf x. Every TDS of T' contains u, which dominates x, so k = 0.
+\end{itemize}
+  i is unchanged.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{R2.} v2 has >= 2 pendant-P2 children (support + leaf). Delete one such pair u1, u0 (u1 $\neq$ v1). In a minimum TDS D' of
+\end{itemize}
+  T' we may assume v2 $\in$ D' (if v0 $\in$ D', swap it for v2). D' $\cup$ \{u1\} is a TDS, so k = 1. If v2 is not a support, u1 was
+  isolated and i drops by 1. Otherwise v2 stays non-isolated because of v1. So i' <= i.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item From now on v2 has exactly one pendant-P2 child (v1) and a $\in$ \{0,1\} leaf children (a <= 1 by R1).
+\item \textbf{R3'} (a = 1, leaf w; v3 a support). Delete v0, v1. v2 $\in$ D' (support of w), so D' $\cup$ \{v1\} works and k = 1. v2 stays
+\end{itemize}
+  non-isolated because it is adjacent to the support v3, so i' = i.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{R3a} (a = 1, v3 not a support, deg v3 >= 3). Delete v0, v1, v2, w and use D' $\cup$ \{v1, v2\}, so k = 2. v1 and v2 were
+\end{itemize}
+  non-isolated supports, and v3 stays a non-leaf non-support, so i' = i.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{R3b} (a = 1, v3 not a support, deg v3 = 2). Delete v0, v1, v2, w, v3 and use D' $\cup$ \{v1, v2\}, so k = 2 with n' = n - 5.
+\end{itemize}
+  Only v4 can become a leaf, which can create at most one new isolated support (v5). So i' <= i + 1.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{R4a} (a = 0, deg v3 >= 3). Delete v0, v1, v2 and use D' $\cup$ \{v1, v2\}, so k = 2 with n' = n - 3. v1 was an isolated
+\end{itemize}
+  support and is removed, and nothing else changes, so i' = i - 1.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{R4b} (a = 0, deg v3 = 2; v3 is not a support, otherwise T = P5). Delete v0..v3 and use D' $\cup$ \{v1, v2\}, so k = 2 with
+\end{itemize}
+  n' = n - 4. Removing v1 gives -1, and v4 becoming a leaf can add at most +1, so i' <= i.
+In every case the inequality holds. $\blacksquare$
+
+\textbf{Verification.}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item thmA.py checks Theorem A, Lemma B and conjecture 342 exactly on every tree with 3 <= n <= 20 (over 1.2 million trees;
+\end{itemize}
+  2,400 tight cases at n = 20). γt comes from an exact tree DP, cross-checked by brute force for n <= 10.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item rules.py machine-checks the inductive step. On every tree with n <= 14 it applies the rule the proof prescribes and
+\end{itemize}
+  verifies γt(T) <= γt(T')+k and the bookkeeping on i. All 7 rule variants are used, with 0 failures.
+\textbf{Novelty (2026-12-02).} The catalogue status is open (no comment beyond the date). There are no GitHub claims, no AI
+Village articles or repo paths, and no lefttosolve entry, and a web search found nothing. The closest literature is
+Chellali–Haynes γt $\leq$ (n+s)/2 (weaker: s >= i) and DeLaViña et al. 2009 on the different conjecture \#331.
+\textbf{Honest framing.} CORRECTION (06:00): Theorem A is the catalogue's own proven conjecture 332, so 342 is a short corollary of
+a known result (332) plus the new Lemma B, A(T) $\geq$ $\lfloor$n/2$\rfloor$. My independent proof of Theorem A is included but is not new.
+The resolution of 342 itself (catalogue: open) is new. It is not Lean-formalized; the tree-induction infrastructure (total domination, longest-path
+reductions) is too heavy for tonight.
+
+
+\end{document}

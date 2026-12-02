@@ -1,0 +1,11 @@
+{
+  "target_id": "wow291-girth5-scope-eigs",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 291, p.79",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "If girth ≥ 5 then the scope of positive eigenvalues ≤ size / mean gravity."
+}

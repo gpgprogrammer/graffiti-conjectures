@@ -1,0 +1,30 @@
+{
+  "slug": "arxiv2612.00880-dow-pi2",
+  "title": "Double occurrence words of pattern recurrence index two",
+  "short_title": "Counting DOWs with pattern recurrence index 2",
+  "original_authors": [
+    "T. Cohen-Rider, M. Riehl, K. W. Hu"
+  ],
+  "original_paper_title": "Pattern Recurrence Indices of Double Occurrence Words",
+  "source_location": "Conjecture 6.1",
+  "result_type": "Proof",
+  "plain_english_summary": "Index-2 words have at most four runs; enumerating the 275 run-skeleton classes and summing composition counts gives the polynomial exactly.",
+  "main_theorem_name": null,
+  "lean_version": null,
+  "mathlib_revision": null,
+  "verified_date": null,
+  "statement_markdown": "For n ≥ 3 the number of leximin DOWs of size n with pattern recurrence index 2 is 7/3 n³ − 6n² − 7/3 n + 10.",
+  "check_summary": "independent exact checker: see verify.py / verify_output.txt",
+  "user_number": "#12",
+  "lean_verified": false,
+  "gates": {
+    "1_statement_audit": false,
+    "2_clean_build": false,
+    "3_axioms": false,
+    "4_verify_py": true
+  },
+  "axioms": null,
+  "why_not_lean": "needs formal DOW/reduction infrastructure and the authors' maximal-reduction theorem; enumeration of 275 skeleton classes not formalized",
+  "driver_model": "claude-opus-5-5",
+  "referee_model": null
+}

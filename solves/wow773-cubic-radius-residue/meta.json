@@ -1,0 +1,30 @@
+{
+  "slug": "wow773-cubic-radius-residue",
+  "title": "Radius of cubic graphs via spanning trees with many leaves",
+  "short_title": "WoW 773: rad ≤ (n − residue)/2 for cubic graphs (sharp)",
+  "original_authors": [
+    "S. Fajtlowicz"
+  ],
+  "original_paper_title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "source_location": "conjecture 773, p.127",
+  "result_type": "Proof",
+  "plain_english_summary": "Kleitman–West gives a spanning tree with ≥ n/4+2 leaves; stripping leaves leaves a tree of ≤ n−⌈n/4⌉−2 vertices; diamond necklaces are tight.",
+  "main_theorem_name": null,
+  "lean_version": null,
+  "mathlib_revision": null,
+  "verified_date": null,
+  "statement_markdown": "The radius of a cubic connected graph is not more than 0.5(n − residue).",
+  "check_summary": "independent exact checker: see verify.py / verify_output.txt",
+  "user_number": "#8",
+  "lean_verified": false,
+  "gates": {
+    "1_statement_audit": false,
+    "2_clean_build": false,
+    "3_axioms": false,
+    "4_verify_py": true
+  },
+  "axioms": null,
+  "why_not_lean": "needs the Kleitman-West spanning-tree leaf theorem (n/4+2 leaves for min degree 3), not in Mathlib",
+  "driver_model": "claude-opus-5-5",
+  "referee_model": null
+}

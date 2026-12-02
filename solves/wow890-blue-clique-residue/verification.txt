@@ -1,0 +1,23 @@
+VERIFICATION RECORD — WoW 890
+date: 2026-12-02T08:02:21-05:00
+source: WoW p.214, conj. 890
+statement: Regular triangle-free G: blue clique number >= residue of complement of blue graph.
+result: proved (corollary of FMS)
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs the Favaron-Maheo-Sacle theorem residue <= independence number, not in Mathlib
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    checked 420 connected regular triangle-free graphs (degree 2..4, n <= 14): blue clique number >= residue(complement of blue graph)
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  9a431cdf7d6bdc63a016fd8d6165a3846c6dd34dc341bbec5d6a43b2d8dae969  POST.md
+  7c6949dffbf0a5e72825ea4139747e98acb5a04f22863bdb95b27739e615349b  meta_in.json
+  8c168d924c0d12d4db6ee78c340908c9cd60560a8172e5b237d1825d6d4db3ec  verify.py
+  ff748f551200bd1b1179e8bd648c7f1be3566c24363b20f08968aa72cc52b72d  verify_output.txt
+  4182ce9157340b691e3bc21f6a8e830882f4678d3f6420e638ff02a8301efff0  wow_page214.png

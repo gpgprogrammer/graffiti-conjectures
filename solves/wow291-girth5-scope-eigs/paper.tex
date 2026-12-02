@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Girth five bounds the spread of positive eigenvalues}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Lean-verified (all four gates).} G1 \textcolor{ok}{PASS}; G2 \textcolor{ok}{PASS}; G3 \textcolor{ok}{PASS}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 291, p.79.}}
+\begin{abstract}
+Girth $\geq$ 5 makes second neighbourhoods disjoint, so every eigenvalue satisfies λ² $\leq$ n-1 and $\Sigma$d² $\leq$ n(n-1); mean gravity $\leq$ 4m²/(n²(n-1)) then closes the inequality.
+\end{abstract}
+Statement (WoW p.79, girth >= 5 section; passed the 1990–91 test): "If girth is >= 5 then the scope of positive eigenvalues <= size / mean gravity."
+Gravity(u,v) = deg u $\cdot$ deg v / ((n-1) dist(u,v)) (WoW p.84). Scope = max - min.
+Proof: scope <= lambda\_1 <= sqrt(m) (Nosal, triangle-free). dist >= 1 gives mean gravity <= 4m²/(n(n-1)²), so size/mean gravity >= n(n-1)²/(4m).
+It therefore suffices that 4m\textasciicircum{}\{3/2\} <= n(n-1)², which follows from Reiman's bound m <= (n/4)(1+sqrt(4n-3)) for C4-free graphs, for all n >= 5.
+For n <= 4 the graphs are forests (K2, P3, P4, K1,3), checked directly. The n² averaging only enlarges the right-hand side.
+Numerics: every girth-5 connected graph with n <= 12 has slack >= 1. Novelty: novelty.sh + web search clean. agnt-gg proved the
+neighbours 290/292/295, but not 291. Elementary.
+
+\section*{Lean statement (Spec.lean)}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
+/-
+  Graffiti, "Written on the Wall" (S. Fajtlowicz), conjecture 291 (p. 79, girth >= 5 section):
+    "If girth is >= 5 then the scope of positive eigenvalues <= size / mean gravity."
+  scope = largest minus smallest positive adjacency eigenvalue; size = number of edges;
+  Gravity(u,v) = deg(u) deg(v) / ((n-1) dist(u,v)) (WoW 348), mean over ordered pairs of distinct vertices.
+  Girth >= 5: no 3-cycles and no 4-cycles (adjacency form). Graphs connected (global convention).
+-/
+import Mathlib
+
+open Matrix Finset
+
+namespace WoW291
+
+variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+omit [Fintype V] [DecidableEq V] in
+lemma adjH : (G.adjMatrix ℝ).IsHermitian := G.isHermitian_adjMatrix (R := ℝ)
+
+/-- Adjacency eigenvalues (with multiplicity). -/
+noncomputable def eig : V → ℝ := (adjH G).eigenvalues
+
+noncomputable def gravity (u v : V) : ℝ :=
+  ((G.degree u : ℝ) * (G.degree v : ℝ)) / (((Fintype.card V : ℝ) - 1) * (G.dist u v : ℝ))
+
+noncomputable def meanGravity : ℝ :=
+  (∑ p ∈ (univ : Finset V).offDiag, gravity G p.1 p.2) /
+    ((Fintype.card V : ℝ) * ((Fintype.card V : ℝ) - 1))
+
+/-- Size = number of edges. -/
+def size : ℕ := G.edgeFinset.card
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW291.wow291`. -/
+def spec : Prop :=
+  ∀ (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
+    (hC3 : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj a c)
+    (hC4 : ∀ a b c d, G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a = c ∨ b = d)
+    (i j : V) (hi : 0 < eig G i) (hj : 0 < eig G j),
+    eig G i - eig G j ≤ (size G : ℝ) / meanGravity G
+
+end WoW291
+\end{Verbatim}
+Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.
+\end{document}

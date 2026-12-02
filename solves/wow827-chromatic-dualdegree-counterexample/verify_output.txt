@@ -1,0 +1,4 @@
+chi = 8  avg dual degree = 131/22  n+ = 2 (charpoly) = 2 (LDL inertia), n- = 9
+chi > avgdual + n+ : 8 > 175/22 = 7.954545454545454 -> True
+ALL PASS: WoW 827 counterexample verified exactly
+EXIT=0

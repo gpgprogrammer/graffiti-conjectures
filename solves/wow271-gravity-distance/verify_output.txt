@@ -1,0 +1,10 @@
+n=2 connected graphs=1 OK
+n=3 connected graphs=2 OK
+n=4 connected graphs=6 OK
+n=5 connected graphs=21 OK
+n=6 connected graphs=112 OK
+n=7 connected graphs=853 OK
+n=8 connected graphs=11117 OK
+n=9 connected graphs=261080 OK
+ALL PASS; max LHS/RHS = 1/2 (0.5000)
+EXIT=0

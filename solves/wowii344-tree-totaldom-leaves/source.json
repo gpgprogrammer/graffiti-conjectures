@@ -1,0 +1,11 @@
+{
+  "target_id": "wowii344-tree-totaldom-leaves",
+  "title": "Written on the Wall II (Graffiti.pc conjectures)",
+  "authors": [
+    "E. DeLaViña (Graffiti.pc)"
+  ],
+  "locator": "conjecture 344 (Feb 2009)",
+  "direction": "prove",
+  "url": "http://cms.uhd.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "If T is a tree on n > 2 vertices then γt ≤ A(T̄) − 1 + c(⟨N(L) ∪ L⟩)."
+}

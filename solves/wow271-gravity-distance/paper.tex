@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Mean gravity times mean distance is at most the degree sum}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Lean-verified (all four gates).} G1 \textcolor{ok}{PASS}; G2 \textcolor{ok}{PASS}; G3 \textcolor{ok}{PASS}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 271, p.78.}}
+\begin{abstract}
+dist $\geq$ 1 bounds mean gravity by S²/(n(n-1)²), dist $\leq$ n-1 bounds mean distance, and S $\leq$ n(n-1).
+\end{abstract}
+Statement (WoW p.78, "Conjectures for arbitrary graphs (246:274)"): "(mean Gravity)(mean distance) <= sum of degrees."
+G connected, Gravity(u,v) = deg u deg v / ((n-1) dist(u,v)).
+Proof: dist >= 1 gives mean Gravity <= (sum deg)\textasciicircum{}2 / ((n-1) n (n-1)) = 4m\textasciicircum{}2/(n(n-1)\textasciicircum{}2). The Wiener index is at most that of a spanning tree,
+which is at most W(P\_n) = C(n+1,3), so mean distance <= (n+1)/3. Product <= 4m\textasciicircum{}2(n+1)/(3n(n-1)\textasciicircum{}2) <= 2m iff 2m(n+1) <= 3n(n-1)\textasciicircum{}2,
+which holds because m <= n(n-1)/2 and n+1 <= 3(n-1) for n >= 2. The n\textasciicircum{}2-average conventions only decrease the left-hand side. $\blacksquare$
+Generalizes \#300 (trees). Novelty: novelty.sh + web search clean. Elementary.
+
+Exact check: verify.py (stdlib, exact rationals) verifies the inequality under all four averaging conventions, and both lemmas, on all labelled connected graphs with n <= 6. The worst ratio LHS/RHS is exactly 1/n, attained by K\_n.
+
+\section*{Lean statement (Spec.lean)}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
+/-
+  Graffiti, "Written on the Wall" (S. Fajtlowicz), conjecture 271 (p. 78,
+  "Conjectures for arbitrary graphs (246:274)"):
+    "(mean Gravity)(mean distance) <= sum of degrees."
+  Gravity(u,v) = deg(u) deg(v) / ((n - 1) dist(u,v))   (WoW p. 84), for distinct u, v.
+  WoW p. 84 (#348): the gravity matrix has entry 0 on the diagonal (and between components),
+  and deg(u) deg(v) / ((n-1) d(u,v)) otherwise.
+  G connected. "Mean" is ambiguous: over the n(n-1) ordered pairs of distinct vertices, or over
+  all n^2 matrix entries. `wow271` uses the first; `wow271_any_normalisation` covers every
+  denominator >= n(n-1), so both readings (and mixed ones) are included.
+-/
+import Mathlib
+
+open Finset
+
+namespace WoW271
+
+variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+/-- Gravity of a pair of vertices (WoW p. 84). -/
+noncomputable def gravity (u v : V) : ℚ :=
+  ((G.degree u : ℚ) * (G.degree v : ℚ)) / (((Fintype.card V : ℚ) - 1) * (G.dist u v : ℚ))
+
+/-- Mean gravity over ordered pairs of distinct vertices. -/
+noncomputable def meanGravity : ℚ :=
+  (∑ p ∈ (univ : Finset V).offDiag, gravity G p.1 p.2) /
+    ((Fintype.card V : ℚ) * ((Fintype.card V : ℚ) - 1))
+
+/-- Mean distance over ordered pairs of distinct vertices. -/
+noncomputable def meanDistance : ℚ :=
+  (∑ p ∈ (univ : Finset V).offDiag, (G.dist p.1 p.2 : ℚ)) /
+    ((Fintype.card V : ℚ) * ((Fintype.card V : ℚ) - 1))
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW271.wow271`. -/
+def spec : Prop :=
+  ∀ (hG : G.Connected) (hn : 2 ≤ Fintype.card V),
+    meanGravity G * meanDistance G ≤ ∑ v, (G.degree v : ℚ)
+
+end WoW271
+\end{Verbatim}
+Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.
+\end{document}

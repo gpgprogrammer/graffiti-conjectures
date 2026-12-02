@@ -1,0 +1,25 @@
+VERIFICATION RECORD — WoW II 344
+date: 2026-12-02T08:02:21-05:00
+source: WoW II catalogue, conj. 344, Feb 18 2009
+statement: Tree, n>2: gamma_t <= A(complement T) - 1 + c(<N(L) u L>).
+result: proved (corollary of proven WoW II 332)
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: depends on WoW II 332 (tree induction) not formalized
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    n=16 trees=19320 all steps OK, conjecture tight in 23
+    n=17 trees=48629 all steps OK, conjecture tight in 16
+    ALL PASS
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  89eec0a731613b37347e80dc778c4e65af2684716000f28a95ad8c5c1178217f  POST.md
+  5f8283a06605f884b494c11ebdd15056875e7d9a9cdded4e7e7ef815f9fb7cf2  c344.py
+  3eb0ae1ca4aa88a59c624e0fe82570de738053d33df065325e95766f7b55b7f7  meta_in.json
+  c2927d043a067a9af1cfd5ac110a1d397f5ece925802f6918b1d6920734a3d2a  tinv.py
+  c4eda51356f049c34e9f5ac601cd85c079048df10633db7e1f512540b5a8a225  verify_output.txt

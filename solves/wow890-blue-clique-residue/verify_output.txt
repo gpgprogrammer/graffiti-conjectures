@@ -1,0 +1,2 @@
+checked 420 connected regular triangle-free graphs (degree 2..4, n <= 14): blue clique number >= residue(complement of blue graph)
+EXIT=0

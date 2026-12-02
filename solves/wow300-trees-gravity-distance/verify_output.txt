@@ -1,0 +1,15 @@
+trees n=2: 1 OK
+trees n=3: 1 OK
+trees n=4: 2 OK
+trees n=5: 3 OK
+trees n=6: 6 OK
+trees n=7: 11 OK
+trees n=8: 23 OK
+trees n=9: 47 OK
+trees n=10: 106 OK
+trees n=11: 235 OK
+trees n=12: 551 OK
+trees n=13: 1301 OK
+trees n=14: 3159 OK
+ALL PASS: 5446 trees n<=14; max LHS/(n-1) = 1 (1.0000) (equality case K2)
+EXIT=0

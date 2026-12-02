@@ -1,0 +1,11 @@
+{
+  "target_id": "wow890-blue-clique-residue",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 890, p.214",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "For regular triangle-free G, the blue clique number is at least the residue of the complement of the blue graph."
+}

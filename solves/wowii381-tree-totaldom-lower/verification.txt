@@ -1,0 +1,31 @@
+VERIFICATION RECORD — Graffiti.pc (WoW II) 381: for trees, gamma_t >= isolates(<N(S)>)/(Delta(S)-1)
+date: 2026-12-02T17:32:34-05:00
+source: Written on the Wall II catalogue (uhd.edu), conjecture 381 (status open); definitions 94, 107, 115
+main theorem(s): WoWII381.result, WoWII381.wowii381, WoWII381.iso_le
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
+  notes: Re-audit 2026-12-02: supports, open N(S), isolates of <N(S)>, γt match; Δ(S) = max T-degree of a support (the reading stated by the source note); n>2 ⇔ 3 ≤ card; rational division exact, ℕ-form conjunct only strengthens; P3, stars, P4, P5 (equality) hand-checked.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wowii381-tree-totaldom-lower/Proof.lean
+  compiler output:
+    'WoWII381.wowii381' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoWII381.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    n=17 trees=48629 steps OK, conjecture tight 50
+    ALL PASS
+    EXIT=0
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  430f34e22fdebc76c9a6cb291b66afd3269fc0ca75ab13509985b6b1cf1e3c55  Proof.lean
+  a3737985774ad34e30471b31181599e0f13c80cfd14b00e3a157f997c4905f3b  Spec.lean
+  dd2d776f8b432e3fa1a56d46ff4cdcdf52b0f06c6552fa34501b405ce4b9488f  verify.py
+  3ffc49d55c30e720605beb0267bda83b4db40e442fc6929421c224ed36065e0f  verify_output.txt

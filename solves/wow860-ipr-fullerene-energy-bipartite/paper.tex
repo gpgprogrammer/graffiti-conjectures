@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Energy of isolated-pentagon fullerenes and bipartite subgraphs}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 860, p.193.}}
+\begin{abstract}
+Faria–Klein–Stehlík bipartization plus McClelland's energy bound for n $\geq$ 142; all 578,806 IPR fullerenes with 60 $\leq$ n $\leq$ 140 checked.
+\end{abstract}
+
+\textbf{Statement} (Fajtlowicz, WoW p.193, \textasciitilde{}1996; fullerene section):
+\begin{quote}\itshape 860. The sum of positive eigenvalues of an IP isomer G is not more than -1 + the number of vertices in a largest bipartite subgraph of G. — comp 845. The difference is smallest in C60 in the sample of about 70 graphs.\end{quote}
+An IP isomer is a fullerene with no two adjacent pentagons (IPR). "Largest bipartite subgraph" = induced (the non-induced
+reading gives the trivial bound n-1, so the theorem covers it too).
+
+\textbf{Theorem.} For every IPR fullerene G on n vertices: sum of positive adjacency eigenvalues <= b(G) - 1.
+
+\textbf{Proof.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item b(G) >= n - floor(sqrt(12n/5)). Faria, Klein and Stehlík (arXiv:1203.3912) prove that every fullerene on n vertices can be made bipartite by deleting at most sqrt(12n/5) edges. Delete one endpoint of each such edge; the remaining induced subgraph is bipartite.
+\item tr A = 0, so the sum of positive eigenvalues is E(G)/2. McClelland's bound E <= sqrt(2mn) with m = 3n/2 gives (sqrt3/2)$\cdot$n.
+\item For n >= 142: (sqrt3/2) n <= n - floor(sqrt(12n/5)) - 1 (checked exactly with integers for 142 <= n < 10\textasciicircum{}7; beyond that it is immediate). So the claim holds for every fullerene with n >= 142 (IPR or not).
+\item For 60 <= n <= 140, every IPR fullerene was generated with buckygen (Brinkmann–Goedgebeur–McKay) and its exact positive eigenvalue sum was compared with n - floor(sqrt(12n/5)) - 1. All pass, so b - 1 >= that bound >= the sum. $\blacksquare$
+\end{enumerate}
+Tightest case: C60 itself (sum 46.5808 vs b - 1 = 47; b(C60) = 48 exactly by ILP), matching Fajtlowicz's remark.
+
+\textbf{Companion \#845} ("The sum of positive eigenvalues of any fullerene G is not more than 1 + the number of vertices in a largest
+bipartite subgraph of G", WoW p.188): same proof. Step 3 holds for n >= 112; all fullerenes with 20 <= n <= 110 were checked
+by the same comparison, with exact b(G) by ILP for the few graphs (n = 24–34) where the FKS bound is not enough
+(minimum margin 0.99).
+
+\textbf{Verification.} verify.py: exact integer check of step 3, plus C60/C70 spot checks. sweep\_ipr.py: the finite sweep (float
+eigenvalues; the smallest margin over all IPR graphs is 0.42, at C60). Counts of graphs per n are in the logs.
+\textbf{Novelty (2026-12-02):} novelty.sh (lefttosolve, AI Village site + repo, GitHub) and Zenodo: no record for 845 or 860.
+AI Village refuted the neighbouring fullerene conjectures 842, 843, 848–851, 855, 858, 861, 862 and declined 841.
+\textbf{Honest framing:} a proof that combines two known theorems with a finite computer check.
+
+
+\end{document}

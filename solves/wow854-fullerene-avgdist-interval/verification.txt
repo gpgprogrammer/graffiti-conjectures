@@ -1,0 +1,38 @@
+VERIFICATION RECORD — Graffiti WoW 854: average distance of a fullerene <= number of vertices in a mean interval
+date: 2026-12-02T17:32:18-05:00
+source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 854, p.191 (fullerene section); intervals defined in conjecture 772, p.127
+main theorem(s): WoW854.result, WoW854.wow854, WoW854.wow854_mixed, WoW854.dist_add_one_le_card_interval
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
+  notes: Re-audit 2026-12-02: interval = WoW 772 exactly; spec holds for every nonempty set P of pairs, covering all averaging conventions; stronger (−1, all connected graphs ⊇ fullerenes); 'mean interval' read as average interval size under the same averaging; K1, P3, C4 hand-checked.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wow854-fullerene-avgdist-interval/Proof.lean
+  compiler output:
+    'WoW854.dist_add_one_le_card_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW854.wow854' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW854.wow854_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW854.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    connected graphs n=8: 11117 OK
+    ALL PASS: 5770 fullerenes (n=20..60), all connected graphs n<=8; min over fullerenes of (mean interval - avg dist) = 121/65 (1.8615)
+    EXIT=0
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  201409536f979bed32331548da1a2f9c479915e95b4a8d45715faf08d8c82b97  Proof.lean
+  a82001fd27802d9e34731e298656943f9a57fe032778a65e24483a8e7509ee81  Spec.lean
+  d5ca2ccb67d3478f1e3daab6286657b50e9c5687318bd02ec1abac6b9c082419  verify.py
+  fa3527400e529ee6af06c47385b8131621c2e4a3f86520aa1be9bfd85989cc30  verify_output.txt
+  b08e1c62a3d9b6ad0144d795fce7e2cfe1bb44a740db250af65e0e4d9abe855d  source_page127.png
+  b46ec4e2844e54ad0f0814997f8075e601ec80c70ab69d61db0895db668ef8c8  source_page191.png
+  73b7cae4a682699eb4e745693ca58070f1119346b9cbd3c6592042d31cde5827  source_page192.png

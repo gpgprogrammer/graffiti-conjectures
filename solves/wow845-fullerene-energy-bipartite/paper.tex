@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Energy of fullerenes and bipartite subgraphs}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 845, p.188.}}
+\begin{abstract}
+Same analytic argument for n $\geq$ 112; all 4,032,334 fullerenes with 20 $\leq$ n $\leq$ 110 checked, ten near cases by exact ILP.
+\end{abstract}
+
+\textbf{Statement} (Fajtlowicz, Written on the Wall, conj. 845, p.188, \textasciitilde{}1996; scan wow\_page188.png):
+\begin{quote}\itshape 845. The sum of positive eigenvalues of any fullerene G is not more than 1 + the number of vertices in a largest bipartite subgraph of G.\end{quote}
+
+\textbf{Theorem.} For every fullerene G on n vertices, sum of positive adjacency eigenvalues <= 1 + b(G), where b(G) is the
+order of a largest induced bipartite subgraph. A non-induced reading gives b = n, and then the claim is weaker and also follows.
+
+\textbf{Proof.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item b(G) >= n - floor(sqrt(12n/5)) (Faria–Klein–Stehlík, arXiv:1203.3912: at most sqrt(12n/5) edges must be deleted to make a fullerene bipartite; delete one endpoint of each).
+\item The sum of positive eigenvalues equals E(G)/2 <= sqrt(2mn)/2 = (sqrt3/2) n (McClelland, m = 3n/2).
+\item (sqrt3/2) n <= n - floor(sqrt(12n/5)) + 1 for every n >= 112 (verify.py, exact integers).
+\item 20 <= n <= 110: every fullerene (4,032,334 graphs, buckygen; per-n counts equal OEIS A007894) satisfies sum <= n - floor(sqrt(12n/5)) + 1, except 10 graphs (n = 24–34) within 1e-6 of it. For those 10 the exact b(G) (ILP) gives margins >= 0.989 (exact\_b\_cases.txt). Every other graph has margin >= 0.129. $\blacksquare$
+\end{enumerate}
+
+\textbf{Tightest case:} n = 24, sum 18.011 against 1 + b = 19.
+\textbf{Companion:} \#9 WoW 860 (IPR version, -1 instead of +1) has the same proof; see ../wow860/POST.md.
+\textbf{Tools:} buckygen, numpy eigvalsh, PuLP/CBC ILP; two published theorems (FKS 2012, McClelland 1971).
+\textbf{Novelty (2026-12-02):} novelty.sh (lefttosolve, AI Village site + repo, GitHub) plus Zenodo and web search found nothing for 845.
+AI Village covers the neighbouring fullerene conjectures 842, 843, 848–851, 855, 858, 861, 862 but not 845.
+\textbf{Lean:} not formalized. Steps 1–2 rely on the FKS bipartization theorem and McClelland's energy bound, which are not in Mathlib.
+\textbf{Honest framing:} two known theorems plus a large finite computation (floating-point eigenvalues with margin >= 0.129, and
+exact ILP for the near cases). The computational part is not a formal proof.
+
+
+\end{document}

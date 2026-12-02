@@ -1,0 +1,46 @@
+20 0 IPR 1 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.2918 
+22 0 IPR 0 max(sumpos - (n-floor(sqrt(12n/5))-1)) None 
+24 0 IPR 1 max(sumpos - (n-floor(sqrt(12n/5))-1)) 0.0108 NEEDS_EXACT_b:1
+26 0 IPR 1 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.1291 
+28 0 IPR 2 max(sumpos - (n-floor(sqrt(12n/5))-1)) 0.5533 NEEDS_EXACT_b:2
+30 0 IPR 3 max(sumpos - (n-floor(sqrt(12n/5))-1)) 0.0431 NEEDS_EXACT_b:1
+32 0 IPR 6 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.3944 
+34 0 IPR 6 max(sumpos - (n-floor(sqrt(12n/5))-1)) 0.2296 NEEDS_EXACT_b:6
+36 0 IPR 15 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.2217 
+38 0 IPR 17 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.6353 
+40 0 IPR 40 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.9973 
+42 0 IPR 45 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.4683 
+44 0 IPR 89 max(sumpos - (n-floor(sqrt(12n/5))-1)) -0.8673 
+46 0 IPR 116 max(sumpos - (n-floor(sqrt(12n/5))-1)) -1.2668 
+48 0 IPR 199 max(sumpos - (n-floor(sqrt(12n/5))-1)) -1.7313 
+50 0 IPR 271 max(sumpos - (n-floor(sqrt(12n/5))-1)) -2.1347 
+52 0 IPR 437 max(sumpos - (n-floor(sqrt(12n/5))-1)) -1.5557 
+54 0 IPR 580 max(sumpos - (n-floor(sqrt(12n/5))-1)) -1.992 
+56 0 IPR 924 max(sumpos - (n-floor(sqrt(12n/5))-1)) -2.4206 
+58 0 IPR 1205 max(sumpos - (n-floor(sqrt(12n/5))-1)) -2.8336 
+60 0 IPR 1812 max(sumpos - (n-floor(sqrt(12n/5))-1)) -2.2616 
+62 0 IPR 2385 max(sumpos - (n-floor(sqrt(12n/5))-1)) -2.6914 
+64 0 IPR 3465 max(sumpos - (n-floor(sqrt(12n/5))-1)) -3.1044 
+66 0 IPR 4478 max(sumpos - (n-floor(sqrt(12n/5))-1)) -3.527 
+68 0 IPR 6332 max(sumpos - (n-floor(sqrt(12n/5))-1)) -3.9548 
+70 0 IPR 8149 max(sumpos - (n-floor(sqrt(12n/5))-1)) -4.3738 
+72 0 IPR 11190 max(sumpos - (n-floor(sqrt(12n/5))-1)) -3.8097 
+74 0 IPR 14246 max(sumpos - (n-floor(sqrt(12n/5))-1)) -4.2402 
+76 0 IPR 19151 max(sumpos - (n-floor(sqrt(12n/5))-1)) -4.6524 
+78 0 IPR 24109 max(sumpos - (n-floor(sqrt(12n/5))-1)) -5.07 
+80 0 IPR 31924 max(sumpos - (n-floor(sqrt(12n/5))-1)) -5.4271 
+82 0 IPR 39718 max(sumpos - (n-floor(sqrt(12n/5))-1)) -4.9229 
+84 0 IPR 51592 max(sumpos - (n-floor(sqrt(12n/5))-1)) -5.346 
+86 0 IPR 63761 max(sumpos - (n-floor(sqrt(12n/5))-1)) -5.7523 
+88 0 IPR 81738 max(sumpos - (n-floor(sqrt(12n/5))-1)) -6.1721 
+90 0 IPR 99918 max(sumpos - (n-floor(sqrt(12n/5))-1)) -6.6115 
+92 0 IPR 126409 max(sumpos - (n-floor(sqrt(12n/5))-1)) -7.0364 
+94 0 IPR 153493 max(sumpos - (n-floor(sqrt(12n/5))-1)) -6.4437 
+96 0 IPR 191839 max(sumpos - (n-floor(sqrt(12n/5))-1)) -6.8535 
+98 0 IPR 231017 max(sumpos - (n-floor(sqrt(12n/5))-1)) -7.3051 
+100 0 IPR 285914 max(sumpos - (n-floor(sqrt(12n/5))-1)) -7.7032 
+102 0 IPR 341658 max(sumpos - (n-floor(sqrt(12n/5))-1)) -8.1492 
+104 0 IPR 419013 max(sumpos - (n-floor(sqrt(12n/5))-1)) -8.5756 
+106 0 IPR 497529 max(sumpos - (n-floor(sqrt(12n/5))-1)) -8.9959 
+108 0 IPR 604217 max(sumpos - (n-floor(sqrt(12n/5))-1)) -8.4206 
+110 0 IPR 713319 max(sumpos - (n-floor(sqrt(12n/5))-1)) -8.846 

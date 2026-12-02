@@ -1,0 +1,11 @@
+{
+  "target_id": "wow222-girth5-size-alpha-counterexample",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 222, p.74",
+  "direction": "disprove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "If girth ≥ 5 then size / independence ≤ n / average distance."
+}

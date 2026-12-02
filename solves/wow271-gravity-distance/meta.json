@@ -1,0 +1,34 @@
+{
+  "slug": "wow271-gravity-distance",
+  "title": "Mean gravity times mean distance is at most the degree sum",
+  "short_title": "WoW 271: (mean gravity)(mean distance) ≤ sum of degrees",
+  "original_authors": [
+    "S. Fajtlowicz"
+  ],
+  "original_paper_title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "source_location": "conjecture 271, p.78",
+  "result_type": "Proof",
+  "plain_english_summary": "dist ≥ 1 bounds mean gravity by S²/(n(n−1)²), dist ≤ n−1 bounds mean distance, and S ≤ n(n−1).",
+  "main_theorem_name": "WoW271.wow271",
+  "lean_version": "4.37.0-rc1",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "(mean Gravity)(mean distance) ≤ sum of degrees, for connected graphs.",
+  "check_summary": "independent exact checker: see verify.py / verify_output.txt",
+  "user_number": "#3",
+  "lean_verified": true,
+  "gates": {
+    "1_statement_audit": true,
+    "2_clean_build": true,
+    "3_axioms": true,
+    "4_verify_py": true
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "why_not_lean": null,
+  "driver_model": "claude-opus-5-5",
+  "referee_model": "claude (blind sub-agent auditor)"
+}

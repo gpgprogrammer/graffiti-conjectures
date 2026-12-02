@@ -1,0 +1,34 @@
+VERIFICATION RECORD — Graffiti WoW 795: lower quotient of the degree sequence >= Turan bound
+date: 2026-12-02T17:31:59-05:00
+source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjectures 794-795, p.145; Turan bound = sum 1/(d_i+1) (p.40 text after conj. 69)
+main theorem(s): WoW795.result, WoW795.wow795
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL
+  notes: Re-audit 2026-12-02: lowerQuotient recursion = WoW 794 deletion procedure; Turan bound = sum 1/(d+1) in Q; connectivity dropped => stronger; K3 (tight), K1,3, P4, 3K1 (tight), empty graph hand-checked.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wow795-lower-quotient-turan/Proof.lean
+  compiler output:
+    'WoW795.wow795' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW795.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    n=9 graphs=274668 OK
+    ALL PASS: 288266 graphs n<=9; 48620 nondecreasing sequences
+    EXIT=0
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  e611309a6039a32ca7e7f12ea25c81be243883dcea5079ab3026749bff6bd9b2  Proof.lean
+  6d6f72599c48aad2a6b7e0e0dac44782b879901f569594bec58a99e2306b21b5  Spec.lean
+  c518687a96acf581a1aacd21b8d44d1aa4e03739e2af7713dd3194d603ca744b  verify.py
+  3fa1d3b09663c0323aebef21102554f5ac9d361508b5637ca37155696a5ffda3  verify_output.txt
+  a94504ed6c51f6494317b7beb60b63a5d66f94f9714ca3dab6a20c81d20144ac  source_page144.png
+  181d76c9977fb971177793ebb1ddc1fbe35e4cf52d1f1d77d7792441a91f2f85  source_page145.png
+  be0b51c1480a9cac0a6a7a29e4e084cbb44ef58a207fb9618dbc500f7c8abfcd  source_page35.png

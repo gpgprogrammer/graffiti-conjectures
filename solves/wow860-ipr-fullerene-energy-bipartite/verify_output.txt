@@ -1,0 +1,5 @@
+(c) holds for every n in [142, 10^7): True
+    and for n >= 10^7 since 1 - sqrt(12/(5n)) - 1/n >= 0.9996 > sqrt(3)/2
+C60 (IPR): sum_pos = 46.580802, n - floor(sqrt(12n/5)) - 1 = 47
+C70 (IPR): sum_pos = 54.406822, n - floor(sqrt(12n/5)) - 1 = 57
+EXIT=0

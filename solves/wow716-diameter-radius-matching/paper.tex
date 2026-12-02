@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Diameter minus radius is at most the matching number}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Lean-verified (all four gates).} G1 \textcolor{ok}{PASS}; G2 \textcolor{ok}{PASS}; G3 \textcolor{ok}{PASS}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 716, p.106.}}
+\begin{abstract}
+diam $\leq$ 2$\cdot$rad gives diam - rad $\leq$ $\lfloor$diam/2$\rfloor$, and alternate edges of a diametral path form a matching of that size.
+\end{abstract}
+Statement (WoW p.106): "the diameter - radius <= the matching number."  (G connected)
+Proof: for a diametral pair x,y and any vertex c, ecc(c) >= max(d(c,x),d(c,y)) >= D/2, so r >= ceil(D/2) and D - r <= floor(D/2).
+A shortest x–y path has D edges, and every other edge of it gives a matching of size ceil(D/2) >= floor(D/2). So D - r <= mu(G). $\blacksquare$
+Fajtlowicz's follow-up question (which graphs have spanning trees with the same radius / matching) is not addressed.
+Novelty: novelty.sh + web search clean. Elementary.
+
+Exact check: verify.py (stdlib) verifies the theorem and both lemmas on all labelled connected graphs, n <= 6. Equality D - r = mu occurs (e.g. P3).
+
+\section*{Lean statement (Spec.lean)}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
+/-
+  Graffiti, "Written on the Wall" (S. Fajtlowicz), conjecture 716 (p. 106):
+    "For every connected graph G: diameter(G) - radius(G) ≤ matching number of G."
+
+  Matching number: the largest number of pairwise vertex-disjoint edges of G.
+-/
+import Mathlib
+
+open scoped Classical
+
+namespace WoW716
+
+variable {α : Type*} [Fintype α]
+
+/-- A set of edges of `G` that are pairwise vertex-disjoint (a matching). -/
+def IsEdgeMatching (G : SimpleGraph α) (M : Finset (Sym2 α)) : Prop :=
+  (∀ e ∈ M, e ∈ G.edgeSet) ∧ ∀ e ∈ M, ∀ f ∈ M, e ≠ f → ∀ x, x ∈ e → x ∉ f
+
+/-- The matching number: the maximum size of a matching. -/
+noncomputable def matchingNumber (G : SimpleGraph α) : ℕ :=
+  ((Finset.univ : Finset (Finset (Sym2 α))).filter (IsEdgeMatching G)).sup Finset.card
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW716.wow716`. -/
+def spec : Prop :=
+  ∀ (G : SimpleGraph α) (hG : G.Connected),
+    G.diam - G.radius.toNat ≤ matchingNumber G
+
+end WoW716
+\end{Verbatim}
+Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.
+\end{document}

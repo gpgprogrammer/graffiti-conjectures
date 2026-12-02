@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Hoffman–Singleton graph with a pendant path}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 222, p.74.}}
+\begin{abstract}
+The Hoffman–Singleton graph with a 46-vertex pendant path (n = 96) has size/α = 221/38 > n/avgdist.
+\end{abstract}
+
+Hoffman–Singleton graph + a 46-vertex tail: size/α = 221/38 $\approx$ 5.816 > 5.705 $\approx$ n/avgdist
+
+\textbf{Statement} (Fajtlowicz, WoW p.74, "Conjectures for graphs of girth $\geq$ 5", Aug 3 1988; listed among the conjectures that
+passed the Brewster–Dinneen–Faber test on all graphs with at most 10 vertices):
+\begin{quote}\itshape 222. size / independence $\leq$ n / average distance.\end{quote}
+
+Size = number of edges. WoW's own note to \#116 uses "size $\leq$ (n/2)$\cdot$λ₁ $\Rightarrow$ Turán/Mantel", which only makes sense for edges.
+Under the vertex reading, 222 would just be Chung's theorem (avgdist $\leq$ α).
+
+\textbf{Counterexample.} G\_L = Hoffman–Singleton graph HS (srg(50,7,0,1), girth 5) with a pendant path of L new vertices at one vertex.
+Girth stays 5. For L = 46: n = 96, m = 221, α = 38, Wiener index W = 76,726, avgdist = W/C(96,2) = 38363/4560.
+  m/α = 221/38 $\approx$ 5.8158  >  n/avgdist = 218880/38363 $\approx$ 5.7055.
+This also violates the n²-average reading (221184/38363 $\approx$ 5.7656). Under the pairs reading every L in 44..140 violates.
+
+\textbf{Exact certificate} (verify.py, stdlib only):
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item HS is srg(50,7,0,1) (all pair codegrees checked), so A² + A - 6I = J, its spectrum is \{7, 2, -3\}, and the Hoffman bound gives α(HS) $\leq$ 15.
+\item A path on L vertices has α = $\lceil$L/2$\rceil$, so α(G\_L) $\leq$ 15 + $\lceil$L/2$\rceil$. An explicit independent set attains it.
+\item Distances come from BFS; the Wiener index is an exact integer. A second implementation (networkx + branch-and-bound α) agrees.
+\end{itemize}
+
+\textbf{Why it survived:} the counterexamples need $\geq$ 94 vertices. The density of HS (m/α = 175/15) has to be combined with a long
+tail that inflates the average distance. This is the same "dense core + long path" mechanism as the 2026 refutation of \#225.
+
+\textbf{Novelty (2026-12-01):} novelty.sh (lefttosolve API, AI Village news site and GitLab repo, GitHub repos/code/issues),
+the Kuberwastaken/c5-k4 WoW corpus (lists wow-222 as "unannotated", no result), the Roucairol–Cazenave open table (α conjectures
+excluded), and a web search: no prior refutation found. Minimality was NOT checked.
+
+
+\end{document}

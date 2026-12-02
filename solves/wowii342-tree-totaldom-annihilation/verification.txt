@@ -1,0 +1,26 @@
+VERIFICATION RECORD — WoW II 342
+date: 2026-12-02T08:02:21-05:00
+source: WoW II catalogue (uhd.edu), conj. 342, Feb 18 2009
+statement: Tree, n>2: gamma_t <= A(complement T) + ceil(isolates<S>/2).
+result: proved (corollary of proven WoW II 332 + Lemma B)
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs a formal tree-induction proof of WoW II 332 (total domination), not built
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    n=17 trees=48629 OK (max 2gt-(n+i) so far 0, tight cases 448)
+    ALL PASS
+    rule usage {'base-diam': 41, 'R4b': 51, 'R1': 1914, "R3'": 28, 'R3b': 35, 'R2': 124, 'R4a': 69, 'R3a': 24} failures 0
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  d045b87e05e16f5be7348618aa81ae4f2cfb19cb9de6615677bb43c59006e7d1  POST.md
+  848ba0e1c54569ef12745cfc61dd375c2c2fe6f793702ee7a545f6cea73f16aa  meta_in.json
+  669bb7e2f989a3c32da4106c6954945bf74d1ccb0e209185c4ed082aecac04a5  rules.py
+  c6c20733a175b9695d986d0745343ccd1950feeb09e24ac2c993b4035c1d8ac8  thmA.py
+  c2927d043a067a9af1cfd5ac110a1d397f5ece925802f6918b1d6920734a3d2a  tinv.py
+  8c136cf005f21dc266457dd667f4b7329ba6df9b8d87346520c1a631bd88af06  verify_output.txt

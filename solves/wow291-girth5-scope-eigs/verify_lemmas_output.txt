@@ -1,0 +1,3 @@
+4*m^1.5 <= n(n-1)^2 for every C4-free m-bound, 5 <= n < 10^6: OK
+P4: size/meanGravity = 162/31 > scope = 1: True
+EXIT=0

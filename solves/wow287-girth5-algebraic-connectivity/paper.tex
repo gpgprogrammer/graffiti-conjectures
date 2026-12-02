@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Algebraic connectivity of girth-five graphs}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Lean-verified (all four gates).} G1 \textcolor{ok}{PASS}; G2 \textcolor{ok}{PASS}; G3 \textcolor{ok}{PASS}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 287, p.79.}}
+\begin{abstract}
+a(G) $\leq$ nδ/(n-1) (test vector α$\cdot$1 + β$\cdot$e\_v), n $\geq$ 1 + Δδ for girth $\geq$ 5, and $\Sigma$ 1/dual $\geq$ n/Δ.
+\end{abstract}
+
+\textbf{Statement} (WoW p.79, "Conjectures for graphs of girth >= 5", Aug 1988; passed the 1990–91 Brewster–Dinneen–Faber test):
+\begin{quote}\itshape 287. If girth is >= 5 then the second smallest eigenvalue of Laplacian <= the sum of inverses of dual degrees.\end{quote}
+
+Dual degree of v = mean of the degrees of the neighbours of v (WoW p.77). a(G) = second smallest Laplacian eigenvalue.
+
+\textbf{Theorem.} If G has girth >= 5 and no isolated vertices, then a(G) <= sum\_v 1/dual(v), with equality only for K2.
+
+\textbf{Proof.} Let Delta, delta be the max/min degree. Take v with deg v = Delta. Girth >= 5 means no triangles and no
+4-cycles, so the Delta neighbours of v are pairwise non-adjacent and the further neighbours of different neighbours of v
+are distinct and outside N[v]. Each neighbour has >= delta-1 further neighbours, so n >= 1 + Delta + Delta(delta-1) = 1 + Delta*delta.
+Every dual degree is at most Delta, so sum\_v 1/dual(v) >= n/Delta > delta. If G is not complete, Fiedler's inequality
+a(G) <= kappa(G) <= delta finishes. The only complete graph with girth >= 5 and an edge is K2: a = 2 = sum 1/dual. $\blacksquare$
+(Disconnected graphs have a(G) = 0, so they are trivial.)
+
+\textbf{Checks.} numpy: every connected graph of girth >= 5 with n <= 12 (11,965 graphs) has a(G) - sum 1/dual <= -1, except K2 (= 0).
+\texttt{verify.py} (stdlib, exact) checks the two combinatorial facts on all labelled girth-5 graphs, n <= 7.
+\textbf{Novelty (2026-12-01):} novelty.sh (lefttosolve, AI Village site + repo, GitHub) plus a web search. The only "287" hit is AI Village's
+Graffiti.pc (WoW II) \#287, which is a different conjecture (total domination). Elementary proof; not a deep result.
+
+\section*{Lean statement (Spec.lean)}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
+/-
+  Graffiti, "Written on the Wall" (S. Fajtlowicz), conjecture 287 (p. 79, girth >= 5 section):
+    "If girth is >= 5 then the second smallest eigenvalue of Laplacian <= the sum of inverses of dual degrees."
+  Dual degree of v = mean of the degrees of the neighbours of v. Graphs connected (global convention).
+  Girth >= 5 for a simple graph = no 3-cycles and no 4-cycles (stated below in adjacency form).
+-/
+import Mathlib
+
+open Matrix Finset
+
+namespace WoW287
+
+variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+lemma lapH : (G.lapMatrix ℝ).IsHermitian := G.isHermitian_lapMatrix ℝ
+
+/-- Second smallest Laplacian eigenvalue (eigenvalues₀ lists the eigenvalues, with multiplicity, in
+non-increasing order, so index `n-2` is the second smallest). -/
+noncomputable def algConn (h2 : 2 ≤ Fintype.card V) : ℝ :=
+  (lapH G).eigenvalues₀ ⟨Fintype.card V - 2, by omega⟩
+
+/-- Dual degree: mean degree of the neighbours of `v`. -/
+noncomputable def dualDegree (v : V) : ℝ :=
+  (∑ u ∈ G.neighborFinset v, (G.degree u : ℝ)) / (G.degree v : ℝ)
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW287.wow287`. -/
+def spec : Prop :=
+  ∀ (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
+    (hC3 : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj a c)
+    (hC4 : ∀ a b c d, G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a = c ∨ b = d),
+    algConn G h2 ≤ ∑ v, 1 / dualDegree G v
+
+end WoW287
+\end{Verbatim}
+Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.
+\end{document}

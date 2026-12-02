@@ -1,0 +1,8 @@
+n=2: 1 labelled graphs of girth>=5 without isolated vertices: n>=1+Delta*delta and sum 1/dual > delta  OK
+n=3: 3 labelled graphs of girth>=5 without isolated vertices: n>=1+Delta*delta and sum 1/dual > delta  OK
+n=4: 19 labelled graphs of girth>=5 without isolated vertices: n>=1+Delta*delta and sum 1/dual > delta  OK
+n=5: 167 labelled graphs of girth>=5 without isolated vertices: n>=1+Delta*delta and sum 1/dual > delta  OK
+n=6: 2061 labelled graphs of girth>=5 without isolated vertices: n>=1+Delta*delta and sum 1/dual > delta  OK
+n=7: 34639 labelled graphs of girth>=5 without isolated vertices: n>=1+Delta*delta and sum 1/dual > delta  OK
+All checks passed. With Fiedler's a(G) <= kappa(G) <= delta (G not complete), a(G) < sum 1/dual; K2 gives equality 2=2.
+EXIT=0

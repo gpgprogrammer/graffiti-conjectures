@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Radius of cubic graphs via spanning trees with many leaves}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 773, p.127.}}
+\begin{abstract}
+Kleitman–West gives a spanning tree with $\geq$ n/4+2 leaves; stripping leaves leaves a tree of $\leq$ n-$\lceil$n/4$\rceil$-2 vertices; diamond necklaces are tight.
+\end{abstract}
+
+\textbf{Statement} (Fajtlowicz, \emph{Written on the Wall}, conj. 773, p.127, \textasciitilde{}1998; see wow\_page127.png / wow\_page128.png):
+\begin{quote}\itshape 773. The radius of a cubic connected graph is not more than 0.5(n - residue).\end{quote}
+Fajtlowicz's comment: "The conjecture is probably not difficult, but it may be of some interest because of conjecture 0
+(radius <= independence number)."
+
+\textbf{Theorem.} Every connected graph G with minimum degree >= 3 satisfies rad(G) <= (n - $\lceil$n/4$\rceil$)/2.
+For cubic G, residue(G) = $\lceil$n/4$\rceil$ (Favaron–Mahéo–Saclé, J. Graph Theory 15 (1991)), so WoW 773 follows.
+
+\textbf{Proof.} Put N = n - $\lceil$n/4$\rceil$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item Kleitman–West (SIAM J. Discrete Math. 4 (1991); also Linial–Sturtevant): a connected graph with δ >= 3 has a spanning tree T with at least n/4 + 2 leaves. Leaf counts are integers, so T has at least $\lceil$n/4$\rceil$ + 2 leaves.
+\item Let T' be T with all its leaves removed. T' is a tree with k <= N - 2 vertices, and k >= 1 because n >= 4. Deleting every leaf of a tree with at least 3 vertices lowers its radius by exactly 1. A tree on k vertices has radius at most $\lfloor$k/2$\rfloor$. So rad(T) = rad(T') + 1 <= $\lfloor$(N-2)/2$\rfloor$ + 1 = $\lfloor$N/2$\rfloor$.
+\item Distances in G never exceed distances in its spanning tree T, so rad(G) <= rad(T) <= $\lfloor$N/2$\rfloor$ <= N/2. $\blacksquare$
+\end{enumerate}
+
+\textbf{Sharpness.} The diamond necklace on k diamonds (K4 - e) arranged in a cycle is cubic with n = 4k vertices. For even k
+its radius is 3k/2 = (n - $\lceil$n/4$\rceil$)/2, so equality holds infinitely often. These necklaces are also exactly the extremal
+graphs for Kleitman–West. Among all connected cubic graphs with n <= 20 (510,489 at n = 20), equality occurs only at
+n = 6, 8, 14, 16.
+
+\textbf{Tools.} nauty geng (exhaustive cubic enumeration), numpy BFS radius, networkx; Havel–Hakimi residue computed directly.
+\textbf{Verification.} \texttt{python3 verify.py 20} checks: all connected cubic graphs up to 20 vertices; residue = $\lceil$n/4$\rceil$
+independently; equality for diamond necklaces with k = 2..40; the integer step in (2).
+\textbf{Novelty (2026-12-02).} novelty.sh: lefttosolve, AI Village site and repo, GitHub, TAKEN.json, all clean.
+Zenodo ("Written on the Wall" 773): no match. Web search: no match. In the c5-k4 corpus it is "unannotated". AI Village covers
+768 (refuted) but not 773.
+\textbf{Honest framing.} A short corollary of two classical theorems (Kleitman–West plus FMS residue for regular graphs).
+Fajtlowicz expected it to be "not difficult". What is new here is the observation that it follows at once, plus the
+sharp family and the generalisation to all graphs with δ >= 3.
+
+
+\end{document}

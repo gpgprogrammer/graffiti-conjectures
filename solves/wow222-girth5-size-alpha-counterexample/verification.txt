@@ -1,0 +1,26 @@
+VERIFICATION RECORD — WoW 222
+date: 2026-12-02T08:02:22-05:00
+source: WoW p.74, conj. 222
+statement: Girth >= 5: size/independence <= n/average distance.
+result: disproved (HS + pendant path; excluded from count by user)
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs alpha(Hoffman-Singleton)=15 and a 96-vertex distance computation in the Lean kernel; not attempted
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+      size/independence           = 221/38 = 5.815789
+      n/avgdist (pairs average)   = 218880/38363 = 5.705497  -> VIOLATED
+      n/avgdist (n^2 average)     = 221184/38363 = 5.765555  -> VIOLATED
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  a2974108121271d195de368c73ba92cf92d4b81d8c64676bf66f6263c62c0364  POST.md
+  278b44f4a336c8e55d32959d6924ea1dbfb7f80f9e35391c93655db29074b0f4  counterexample.png
+  6ac3ac1bb87b15c67df9b7c39bf79bb991386995c60f1073495f34a646473ad8  meta_in.json
+  910b36683363ecbb76baaaac5ff337cb7f06a988986f981f20e2fceb7fc00d69  verify.py
+  f80a9a1637ab86b228d10f62644aa3e24f6c965e59b059db574f7a1b4f6bd29b  verify_output.txt
+  e08753e9b2ea9062d5a43c3f9bc2067a9f5516e1ab100fd188158d2e0ed8f192  wow_page74.png

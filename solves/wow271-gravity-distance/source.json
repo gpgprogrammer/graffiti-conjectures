@@ -1,0 +1,11 @@
+{
+  "target_id": "wow271-gravity-distance",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 271, p.78",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "(mean Gravity)(mean distance) ≤ sum of degrees, for connected graphs."
+}

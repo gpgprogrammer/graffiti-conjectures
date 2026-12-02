@@ -1,0 +1,34 @@
+{
+  "slug": "wow300-trees-gravity-distance",
+  "title": "Mean distance times mean gravity in trees",
+  "short_title": "WoW 300: (mean distance)(mean gravity) ≤ n−1 for trees",
+  "original_authors": [
+    "S. Fajtlowicz"
+  ],
+  "original_paper_title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "source_location": "conjecture 300, p.80",
+  "result_type": "Proof",
+  "plain_english_summary": "Excluding the diagonal and Cauchy–Schwarz give mean gravity ≤ 4(n−1)/n²; mean distance ≤ n−1; (n−2)² ≥ 0 finishes.",
+  "main_theorem_name": "WoW300.wow300",
+  "lean_version": "4.37.0-rc1",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "verified_date": "2026-12-02",
+  "statement_markdown": "If G is a tree then (mean distance)(mean gravity) ≤ n − 1.",
+  "check_summary": "independent exact checker: see verify.py / verify_output.txt",
+  "user_number": "#2",
+  "lean_verified": true,
+  "gates": {
+    "1_statement_audit": true,
+    "2_clean_build": true,
+    "3_axioms": true,
+    "4_verify_py": true
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "why_not_lean": null,
+  "driver_model": "claude-opus-5-5",
+  "referee_model": "claude (blind sub-agent auditor)"
+}

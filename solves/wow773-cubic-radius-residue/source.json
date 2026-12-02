@@ -1,0 +1,11 @@
+{
+  "target_id": "wow773-cubic-radius-residue",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 773, p.127",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "The radius of a cubic connected graph is not more than 0.5(n − residue)."
+}

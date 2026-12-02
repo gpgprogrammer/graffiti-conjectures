@@ -1,0 +1,11 @@
+{
+  "target_id": "wow827-chromatic-dualdegree-counterexample",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 827, p.159",
+  "direction": "disprove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "Chromatic number of G is not more than its average dual degree plus the number of positive eigenvalues."
+}

@@ -1,0 +1,30 @@
+VERIFICATION RECORD — Graffiti.pc WoW II 393b: γ2 ≤ |V−N(N(P))| + |E(G[N(P)])| + |{v:|N(v)∩N(P)|=1}|
+date: 2026-12-02T14:10:21-05:00
+source: E. DeLaViña, Written on the Wall II (Graffiti.pc), batch 'Upper bounds on 2-domination number of a connected graph', Jan. 2010, conjecture 393b
+main theorem(s): WoWII393b.result, WoWII393b.wowii393b
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL
+  notes: all definitions match; inducedOn = edges of G with both ends in S, edgeFinset.card = |E(G[S])|; hypotheses dropped => stronger; P5, K_{1,3} hand checks agree
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wowii393b-2dom-supports/Proof.lean
+  compiler output:
+    'WoWII393b.wowii393b' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoWII393b.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    n=8: 11117 connected graphs OK
+    n=9: 261080 connected graphs OK
+    ALL PASS: 273191 connected graphs, 3<=n<=9; 393b/393c also for all 2^n vertex sets P when n<=6; equality cases {'393b': 247, '393c': 242, '397c': 74}
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  9d3bc2da8fc72465eafceea20eac029a661a4dbddc9fef4e19984332fc317636  Proof.lean
+  2a15ddf174e665ed48a42b387e71964e1b58042fa475f6a31c5a462473bfd827  verify.py
+  ee49a31c6d617499a5ac5684b6b863f7879fbc00544e658fa4f00beaa72f1fd8  verify_output.txt

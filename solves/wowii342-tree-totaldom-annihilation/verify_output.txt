@@ -1,0 +1,18 @@
+n=3 trees=1 OK (max 2gt-(n+i) so far 0, tight cases 1)
+n=4 trees=2 OK (max 2gt-(n+i) so far 0, tight cases 2)
+n=5 trees=3 OK (max 2gt-(n+i) so far 0, tight cases 2)
+n=6 trees=6 OK (max 2gt-(n+i) so far 0, tight cases 4)
+n=7 trees=11 OK (max 2gt-(n+i) so far 0, tight cases 5)
+n=8 trees=23 OK (max 2gt-(n+i) so far 0, tight cases 7)
+n=9 trees=47 OK (max 2gt-(n+i) so far 0, tight cases 10)
+n=10 trees=106 OK (max 2gt-(n+i) so far 0, tight cases 17)
+n=11 trees=235 OK (max 2gt-(n+i) so far 0, tight cases 23)
+n=12 trees=551 OK (max 2gt-(n+i) so far 0, tight cases 38)
+n=13 trees=1301 OK (max 2gt-(n+i) so far 0, tight cases 59)
+n=14 trees=3159 OK (max 2gt-(n+i) so far 0, tight cases 97)
+n=15 trees=7741 OK (max 2gt-(n+i) so far 0, tight cases 153)
+n=16 trees=19320 OK (max 2gt-(n+i) so far 0, tight cases 267)
+n=17 trees=48629 OK (max 2gt-(n+i) so far 0, tight cases 448)
+ALL PASS
+rule usage {'base-diam': 41, 'R4b': 51, 'R1': 1914, "R3'": 28, 'R3b': 35, 'R2': 124, 'R4a': 69, 'R3a': 24} failures 0
+EXIT=0

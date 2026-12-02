@@ -1,0 +1,25 @@
+VERIFICATION RECORD — arXiv 2612.00880 Conj 6.1
+date: 2026-12-02T08:02:21-05:00
+source: Cohen-Rider, Riehl, Hu, arXiv:2612.00880 (1 Dec 2026), Conjecture 6.1
+statement: For n >= 3 the number of leximin DOWs of size n with pattern recurrence index 2 is 7/3 n^3 - 6n^2 - 7/3 n + 10.
+result: proved (computer-assisted)
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs formal DOW/reduction infrastructure and the authors' maximal-reduction theorem; enumeration of 275 skeleton classes not formalized
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    27 41500 formula 41500 
+    28 46462 formula 46462 
+    29 51804 formula 51804 
+    30 57540 formula 57540
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  9dbd3d91c0891cb7be2b5245e199704dbd6f23cdaf782b2a490544da0c814f8a  POST.md
+  458dea30008efc3131fd15ab1b4746ec8f178777bae69b0544518dee95247f84  meta_in.json
+  b0b3ad252f86b5207e3557a75718687f6f35fc26a1537420d47a3231d9218878  pi2.py
+  41d0e5f1f8ec2067c4e34fbe667f1b8ca6eef35526c22249cad72253afe6961d  skel.py
+  f542eea920ee69dd65c1a9ed531f68e40844ac00c5381139c1a16de1bd2b7c87  verify_output.txt

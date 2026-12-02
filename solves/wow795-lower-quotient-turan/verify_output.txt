@@ -1,0 +1,11 @@
+n=1 graphs=1 OK
+n=2 graphs=2 OK
+n=3 graphs=4 OK
+n=4 graphs=11 OK
+n=5 graphs=34 OK
+n=6 graphs=156 OK
+n=7 graphs=1044 OK
+n=8 graphs=12346 OK
+n=9 graphs=274668 OK
+ALL PASS: 288266 graphs n<=9; 48620 nondecreasing sequences
+EXIT=0

@@ -1,0 +1,11 @@
+{
+  "target_id": "wow716-diameter-radius-matching",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 716, p.106",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "For every connected graph, diameter − radius ≤ matching number."
+}

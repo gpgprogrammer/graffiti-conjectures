@@ -1,0 +1,11 @@
+{
+  "target_id": "wow300-trees-gravity-distance",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 300, p.80",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "If G is a tree then (mean distance)(mean gravity) ≤ n − 1."
+}

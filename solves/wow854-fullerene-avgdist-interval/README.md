@@ -1,0 +1,31 @@
+# Average distance and the mean interval
+
+**Proof** · Lean-verified 2026-12-02 (all four gates)
+
+Every interval [u,v] contains a geodesic, so |[u,v]| ≥ d(u,v)+1 for every connected graph.
+
+[PDF](paper.pdf) · [Lean](Proof.lean) · [Spec](Spec.lean) · [Python](verify.py) · [Audit](verification.txt) · [TeX](paper.tex)
+
+Original statement by S. Fajtlowicz in *Written on the Wall (Graffiti conjectures), July 2004 version* (conjecture 854, p.191).
+
+## Exact statement
+
+The average distance of a fullerene is not more than the number of vertices in a mean interval.
+
+## Verification
+
+Blind statement-fidelity audit passed. Lean 4.37.0-rc1 accepted `Proof.lean` with zero warnings (`-DwarningAsError=true`) using Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`.
+
+```text
+'WoW854.wow854' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Reproduce
+
+```sh
+entry="$PWD/solves/wow854-fullerene-avgdist-interval"
+(cd /path/to/lean-project && lake env lean -DwarningAsError=true "$entry/Proof.lean")
+python3 "$entry/verify.py"
+```
+
+Driver claude-opus-5-5. Your numbering: #11.

@@ -1,0 +1,12 @@
+n= 4  graphs=      1  residue=1  max(2*rad-(n-res))=-1  OK
+n= 6  graphs=      2  residue=2  max(2*rad-(n-res))=0  OK
+n= 8  graphs=      5  residue=2  max(2*rad-(n-res))=0  OK
+n=10  graphs=     19  residue=3  max(2*rad-(n-res))=-1  OK
+n=12  graphs=     85  residue=3  max(2*rad-(n-res))=-1  OK
+n=14  graphs=    509  residue=4  max(2*rad-(n-res))=0  OK
+n=16  graphs=   4060  residue=4  max(2*rad-(n-res))=0  OK
+n=18  graphs=  41301  residue=5  max(2*rad-(n-res))=-1  OK
+n=20  graphs= 510489  residue=5  max(2*rad-(n-res))=-1  OK
+diamond necklaces k=2..40 even: equality radius=(n-residue)/2 holds
+integer step OK
+EXIT=0

@@ -1,0 +1,8 @@
+n=3: 2 connected graphs OK
+n=4: 6 connected graphs OK
+n=5: 21 connected graphs OK
+n=6: 112 connected graphs OK
+n=7: 853 connected graphs OK
+n=8: 11117 connected graphs OK
+n=9: 261080 connected graphs OK
+ALL PASS: 273191 connected graphs, 3<=n<=9; 393b/393c also for all 2^n vertex sets P when n<=6; equality cases {'393b': 247, '393c': 242, '397c': 74}

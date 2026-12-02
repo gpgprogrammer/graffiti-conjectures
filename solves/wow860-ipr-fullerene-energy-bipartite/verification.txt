@@ -1,0 +1,27 @@
+VERIFICATION RECORD — WoW 860
+date: 2026-12-02T08:02:21-05:00
+source: WoW p.193, conj. 860
+statement: IP isomer (IPR fullerene): sum of positive eigenvalues <= b(G) - 1.
+result: proved
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs Faria-Klein-Stehlik bipartization theorem and McClelland's energy bound, plus a 578,806-graph floating-point sweep; none formalizable tonight
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+        and for n >= 10^7 since 1 - sqrt(12/(5n)) - 1/n >= 0.9996 > sqrt(3)/2
+    C60 (IPR): sum_pos = 46.580802, n - floor(sqrt(12n/5)) - 1 = 47
+    C70 (IPR): sum_pos = 54.406822, n - floor(sqrt(12n/5)) - 1 = 57
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  6a126e2f2745868f2535bff69653a06eaa44dbf7ca556be818634cb149e89c12  POST.md
+  bdc9a6a68c78540b2693e61c12c94b1120c52e0d76e9a9bec79a2c91dcc48feb  meta_in.json
+  92a4189c9538dc4f5db0e8f4ceeffd8c1e352bfc134fc9848d158527dcfc1074  sweep_ipr.py
+  6ff218507676aa1282bcf7c12c33147acc44185b439af10bb5a4f8d6db6fabd5  sweep_logs.txt
+  4d17860f9298e9d57032480f73a9705bfb46cb5ee0f1444ed2826e6adde66e15  verify.py
+  c46e50c1f161e6e25cf7ddb1379f3dae517fda5485fac566d0c6d977a70ea1a2  verify_output.txt
+  255b7642c45efa6f41ad93f90eaf167ff8b3adbe5b6304d17ff402996102c6c4  wow_page193.png

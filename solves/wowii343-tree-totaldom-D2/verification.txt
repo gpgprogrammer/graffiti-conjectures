@@ -1,0 +1,26 @@
+VERIFICATION RECORD — WoW II 343
+date: 2026-12-02T08:02:21-05:00
+source: WoW II catalogue, conj. 343, Feb 18 2009
+statement: Tree, n>2 with degree-2 vertices: gamma_t <= A(complement T) + ceil(c(<D2>)/2).
+result: proved (Theorem A')
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs formal tree induction (10 reduction rules) for Theorem A', not built
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    n=17 trees=48629 OK  max(2gt-n-j)=0 tight=1547  max(gt-RHS343)=0
+    ALL PASS
+    rule usage {'base-diam': 48, 'R4b': 101, 'R1': 4706, "R3'": 59, 'R3b': 74, 'R2': 259, 'R4c2': 23, 'R4a': 111, 'R3a': 53, 'R4c1': 11} failures 0
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  e1751199823982a0e21ac2697cff8684b032d90d5174dbd0c964feb329efeddc  POST.md
+  004019958c273063d9c605e1675235fa9d17b9ac276b1291000df4275c1176d3  meta_in.json
+  80ef90120d99019695fa0ae201923fa704bd021f5b17bd0181506236d825d613  rulesj.py
+  c8104d6289a93dab95edfd9212a068957b12d8baba20b66871e53b6cc77edf06  thmA2.py
+  c2927d043a067a9af1cfd5ac110a1d397f5ece925802f6918b1d6920734a3d2a  tinv.py
+  2b56ab489237d259f039dc4637d3cd291a4b336a4abe4c12385e3e47b9f8a7f4  verify_output.txt

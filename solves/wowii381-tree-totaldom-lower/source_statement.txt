@@ -1,0 +1,3 @@
+WoW II (Graffiti.pc) catalogue, uhd.edu, conjecture 381 (status: open)
+If T is a tree on n>2 vertices, then γ T (T) ≥ number of isolates of <N(S(T))>/(Δ(S(T))-1) where S(T) is the set of support vertices.
+Definitions referenced: [94, 107, 115]

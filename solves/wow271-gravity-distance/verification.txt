@@ -1,0 +1,35 @@
+VERIFICATION RECORD — Graffiti WoW 271: (mean gravity)(mean distance) <= sum of degrees
+date: 2026-12-02T17:31:14-05:00
+source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 271, p.78; gravity matrix defined in conj. 348, p.84
+main theorem(s): WoW271.result, WoW271.wow271, WoW271.wow271_any_normalisation
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
+  notes: Re-audit 2026-12-02: gravity formula exact; mean distance exact; n(n-1) mean-gravity denominator stronger than n^2 reading; sum of degrees = 2|E|; arithmetic in Q; K2, P3, K1,3, Kn hand-checked.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wow271-gravity-distance/Proof.lean
+  compiler output:
+    'WoW271.wow271' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW271.wow271_any_normalisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW271.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    n=9 connected graphs=261080 OK
+    ALL PASS; max LHS/RHS = 1/2 (0.5000)
+    EXIT=0
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  e9bbc42752f430b252b40644e06f3093136551d828a7dd0a48a3e86a3e95f1f2  Proof.lean
+  9ab8f18505a00728417dff5d789c667b8056d76c81db836f379167241049d9ea  Spec.lean
+  e32e4f275c174c0174e328a1a02d4a6ee58f3a8c364ac74283328c0298c8309a  verify.py
+  92e1254c18ba0f80c00f920215a2ba1df278d2d661a9b0280cba2de96fa153f8  verify_output.txt
+  57f702df1f747d5335b7084037d8dc22bfe63e6251875716588cc0ee81202ce1  source_page78.png
+  9e88627718dd35727269e098c77844cdbdac7176a80594bf4f288616ba635e27  source_page84.png

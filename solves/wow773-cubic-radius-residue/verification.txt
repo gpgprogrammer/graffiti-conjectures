@@ -1,0 +1,27 @@
+VERIFICATION RECORD — WoW 773
+date: 2026-12-02T08:02:21-05:00
+source: WoW p.127, conj. 773
+statement: The radius of a cubic connected graph is not more than 0.5(n - residue).
+result: proved (sharp)
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: needs the Kleitman-West spanning-tree leaf theorem (n/4+2 leaves for min degree 3), not in Mathlib
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    n=20  graphs= 510489  residue=5  max(2*rad-(n-res))=-1  OK
+    diamond necklaces k=2..40 even: equality radius=(n-residue)/2 holds
+    integer step OK
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  12f7faa08507e228afd733a4ff7960087a47c31a435de28f8c9726c4f3cb1aef  POST.md
+  64b01561cb51e14edf9291945c81d3cffe16f0555dbefc7ad55b83234f6f81b9  core.py
+  243c996c87b887dddad369ae7b46e989abaf0856220fdf296c53bbaf60038146  meta_in.json
+  646156adea88be2861375b4eae10ebf643fbb1fa3d1d77e592d47d5eefa9af82  verify.py
+  1914c1f94c303e5403c21912d4031fc9468e99cb8789762d924d3a32855188e9  verify_output.txt
+  b08e1c62a3d9b6ad0144d795fce7e2cfe1bb44a740db250af65e0e4d9abe855d  wow_page127.png
+  46012740c247dac859691bd020e4394e05371053688e6a9fc34292cd32f9d979  wow_page128.png

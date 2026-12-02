@@ -1,0 +1,32 @@
+VERIFICATION RECORD — Graffiti WoW 291: girth >= 5 => scope of positive eigenvalues <= size / mean gravity
+date: 2026-12-02T17:30:40-05:00
+source: S. Fajtlowicz, Written on the Wall, conjecture 291, p.79 (girth >= 5 section); gravity matrix conj. 348 p.84; scope per BDF 1995 glossary
+main theorem(s): WoW291.result, WoW291.wow291, WoW291.eig_sq_le, WoW291.sum_nbr_deg_le
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
+  notes: Re-audit 2026-12-02: girth>=5 encoded exactly by hC3/hC4; pairwise-difference form = scope; n(n-1) mean-gravity denominator gives a stronger statement than the n^2 reading; connectedness hypothesis = WoW global convention (all graphs connected); n>=2 only excludes K1 (no positive eigenvalue); K2, P4, C5 hand-checked.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wow291-girth5-scope-eigs/Proof.lean
+  compiler output:
+    'WoW291.wow291' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW291.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    n=12: 8167 connected girth>=5 graphs OK
+    ALL PASS: 21284 (graph, convention) checks; minimum slack 1.000000 at A_ (n=2, denominator 2)
+    EXIT=0
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  bfbca3bb693332b2e771b8153f1997bcdffd1e6571aac54d8014881da50d8c6a  Proof.lean
+  3078c37e5b1e8d1be8442d19ba67b32ea90e68665b41ecdad235c7f6186a088b  Spec.lean
+  6b0539cf59ec8a13cb80e3e86bdf2c1ea3365de95af7788559c1880c844372c8  verify.py
+  f64a3dd9cc5d9eedbf0348d068eef73619504daa4f255c46b03f61769bebb47a  verify_output.txt
+  9e88627718dd35727269e098c77844cdbdac7176a80594bf4f288616ba635e27  source_page84.png

@@ -1,0 +1,11 @@
+{
+  "target_id": "wow795-lower-quotient-turan",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjectures 794–795, p.145",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "The lower quotient of the degree sequence is not less than the Turán bound Σ 1/(dᵢ+1)."
+}

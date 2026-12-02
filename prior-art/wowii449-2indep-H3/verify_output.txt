@@ -1,0 +1,12 @@
+n=4: 6 connected graphs OK
+n=5: 21 connected graphs OK
+n=6: 112 connected graphs OK
+n=7: 853 connected graphs OK
+n=8: 11117 connected graphs OK
+n=9: 261080 connected graphs OK
+subdivided cubic k=4: 1 OK
+subdivided cubic k=6: 2 OK
+subdivided cubic k=8: 5 OK
+subdivided cubic k=10: 19 OK
+subdivided cubic k=12: 85 OK
+ALL PASS: 273189 connected graphs 4<=n<=9 (equality 3383); 112 subdivided cubic graphs k<=12 (equality 112)

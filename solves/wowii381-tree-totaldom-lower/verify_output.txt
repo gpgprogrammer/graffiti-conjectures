@@ -1,0 +1,17 @@
+n=3 trees=1 steps OK, conjecture tight 1
+n=4 trees=2 steps OK, conjecture tight 0
+n=5 trees=3 steps OK, conjecture tight 1
+n=6 trees=6 steps OK, conjecture tight 0
+n=7 trees=11 steps OK, conjecture tight 2
+n=8 trees=23 steps OK, conjecture tight 1
+n=9 trees=47 steps OK, conjecture tight 2
+n=10 trees=106 steps OK, conjecture tight 2
+n=11 trees=235 steps OK, conjecture tight 5
+n=12 trees=551 steps OK, conjecture tight 5
+n=13 trees=1301 steps OK, conjecture tight 9
+n=14 trees=3159 steps OK, conjecture tight 12
+n=15 trees=7741 steps OK, conjecture tight 22
+n=16 trees=19320 steps OK, conjecture tight 32
+n=17 trees=48629 steps OK, conjecture tight 50
+ALL PASS
+EXIT=0

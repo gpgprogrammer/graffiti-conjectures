@@ -1,0 +1,18 @@
+n=3 trees=1 OK  max(2gt-n-j)=0 tight=1  max(gt-RHS343)=-1
+n=4 trees=2 OK  max(2gt-n-j)=0 tight=3  max(gt-RHS343)=-1
+n=5 trees=3 OK  max(2gt-n-j)=0 tight=3  max(gt-RHS343)=-1
+n=6 trees=6 OK  max(2gt-n-j)=0 tight=5  max(gt-RHS343)=0
+n=7 trees=11 OK  max(2gt-n-j)=0 tight=7  max(gt-RHS343)=0
+n=8 trees=23 OK  max(2gt-n-j)=0 tight=12  max(gt-RHS343)=0
+n=9 trees=47 OK  max(2gt-n-j)=0 tight=16  max(gt-RHS343)=0
+n=10 trees=106 OK  max(2gt-n-j)=0 tight=29  max(gt-RHS343)=0
+n=11 trees=235 OK  max(2gt-n-j)=0 tight=46  max(gt-RHS343)=0
+n=12 trees=551 OK  max(2gt-n-j)=0 tight=82  max(gt-RHS343)=0
+n=13 trees=1301 OK  max(2gt-n-j)=0 tight=133  max(gt-RHS343)=0
+n=14 trees=3159 OK  max(2gt-n-j)=0 tight=250  max(gt-RHS343)=0
+n=15 trees=7741 OK  max(2gt-n-j)=0 tight=443  max(gt-RHS343)=0
+n=16 trees=19320 OK  max(2gt-n-j)=0 tight=840  max(gt-RHS343)=0
+n=17 trees=48629 OK  max(2gt-n-j)=0 tight=1547  max(gt-RHS343)=0
+ALL PASS
+rule usage {'base-diam': 48, 'R4b': 101, 'R1': 4706, "R3'": 59, 'R3b': 74, 'R2': 259, 'R4c2': 23, 'R4a': 111, 'R3a': 53, 'R4c1': 11} failures 0
+EXIT=0

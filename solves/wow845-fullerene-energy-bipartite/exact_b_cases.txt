@@ -1,0 +1,11 @@
+Graphs within 1e-6 of the FKS-based bound (need845_*.txt), exact b by CBC ILP (a_v + b_v <= 1, a_u+a_v<=1, b_u+b_v<=1 on edges):
+n 24 sumpos 18.01084 exact b 18  1+b 19  OK margin 0.9892
+n 28 sumpos 21.33507 exact b 22  1+b 23  OK margin 1.6649
+n 28 sumpos 21.55332 exact b 22  1+b 23  OK margin 1.4467
+n 30 sumpos 23.04308 exact b 24  1+b 25  OK margin 1.9569
+n 34 sumpos 26.12746 exact b 28  1+b 29  OK margin 2.8725
+n 34 sumpos 26.09629 exact b 28  1+b 29  OK margin 2.9037
+n 34 sumpos 26.09928 exact b 28  1+b 29  OK margin 2.9007
+n 34 sumpos 26.12883 exact b 28  1+b 29  OK margin 2.8712
+n 34 sumpos 26.22959 exact b 28  1+b 29  OK margin 2.7704
+n 34 sumpos 26.15295 exact b 27  1+b 28  OK margin 1.8471

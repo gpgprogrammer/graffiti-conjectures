@@ -1,0 +1,11 @@
+{
+  "target_id": "arxiv2612.00880-dow-pi2",
+  "title": "Pattern Recurrence Indices of Double Occurrence Words",
+  "authors": [
+    "T. Cohen-Rider, M. Riehl, K. W. Hu"
+  ],
+  "locator": "Conjecture 6.1",
+  "direction": "prove",
+  "url": "https://arxiv.org/abs/2612.00880",
+  "verbatim": "For n ≥ 3 the number of leximin DOWs of size n with pattern recurrence index 2 is 7/3 n³ − 6n² − 7/3 n + 10."
+}

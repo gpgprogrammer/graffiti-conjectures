@@ -1,0 +1,30 @@
+VERIFICATION RECORD — Graffiti.pc WoW II 449: α2 ≤ |V∖H3| + ⌈(|E(G[H3])|−1)/2⌉
+date: 2026-12-02T14:30:44-05:00
+source: E. DeLaViña, Written on the Wall II (Graffiti.pc), 2-independence batch, Jan. 2012, conjecture 449
+main theorem(s): WoWII449.result, WoWII449.wowii449, WoWII449.two_mul_card_le
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL
+  notes: alpha2 sSup nonempty+bounded; H3 = degree ≥ 3; inducedOn = edges with both ends in S; Int.ceil over ℚ = CEILING incl. e=0 (⌈−1/2⌉=0); no hypotheses => stronger; K4 and subdivided K4 (tight, 6=6) hand-checked
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wowii449-2indep-H3/Proof.lean
+  compiler output:
+    'WoWII449.wowii449' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoWII449.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    subdivided cubic k=10: 19 OK
+    subdivided cubic k=12: 85 OK
+    ALL PASS: 273189 connected graphs 4<=n<=9 (equality 3383); 112 subdivided cubic graphs k<=12 (equality 112)
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  66e14c530f513b3cbc4a979ddffbf222be5b05b7065d04b832f2a7d7ed391222  Proof.lean
+  120ae2517765f66812b8e6f65eacce41e5ce876b9d6d0b575ff32357a991cf2c  verify.py
+  9f6f05e19ae5038fb431e434b38adb052b982b14a04e3cef96e7df5866f78d88  verify_output.txt

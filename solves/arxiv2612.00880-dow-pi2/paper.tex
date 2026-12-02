@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Double occurrence words of pattern recurrence index two}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: T. Cohen-Rider, M. Riehl, K. W. Hu, \emph{Pattern Recurrence Indices of Double Occurrence Words}, Conjecture 6.1.}}
+\begin{abstract}
+Index-2 words have at most four runs; enumerating the 275 run-skeleton classes and summing composition counts gives the polynomial exactly.
+\end{abstract}
+
+\textbf{Source.} T. Cohen-Rider, M. Riehl, K. W. Hu, "Pattern Recurrence Indices of Double Occurrence Words",
+arXiv:2612.00880 [cs.DM], submitted 1 Dec 2026, Conjecture 6.1:
+\begin{quote}\itshape For every integer n >= 3, the number of leximin DOWs of size n with pattern recurrence index two is a\_\{n,2\} = 7/3 n\textasciicircum{}3 - 6 n\textasciicircum{}2 - 7/3 n + 10.\end{quote}
+The authors verified it from exhaustive data for n = 3..9 (12, 54, 140, 284, 500, 802, 1204).
+Definitions: a DOW of size n is a word in which each of n symbols occurs exactly twice. A repeat (resp. return) reduction
+deletes two disjoint factors α, α (resp. α, α\textasciicircum{}R). PI(w) is the least number of reductions needed to reach the empty word.
+Leximin DOWs are the representatives up to relabelling, i.e. perfect matchings on the 2n positions.
+
+\textbf{Theorem.} The conjecture holds for every n >= 3.
+
+\textbf{Proof.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \emph{Runs.} View a DOW as a perfect matching on the positions. A run is a maximal interval of positions whose partners form an interval traversed monotonically (L: +1, ladder or repeat; R: -1, rainbow or return). A size-1 run has no orientation. Every matching is uniquely encoded by its run skeleton (the matching of runs, in position order), the run sizes, and the orientations of runs of size >= 2. A tuple encodes a matching exactly when no two runs merge.
+\item \emph{At most 4 runs.} PI(w)=2 means w = u β v β' z with uvz $\in$ \{αα, αα\textasciicircum{}R\} (PI 1) and β' $\in$ \{β, β\textasciicircum{}R\}. The base uvz is a single run (one ladder or rainbow). Inserting the two blocks of β at two gaps cuts the base's chords into at most 3 blocks, each contiguous and monotone on both sides. β is one more such block. So w has at most 4 runs. This was also confirmed directly on all PI-2 words with n <= 10.
+\item \emph{PI depends only on the class.} By the authors' result that maximal reductions suffice for optimality (§3), only maximal pattern occurrences need to be deleted, and these are exactly whole runs. Deleting a run and re-merging gives a word whose class (skeleton, which runs have size 1, orientations) is determined by the class of w. So PI is a function of the class. As a check, PI was computed by exhaustive search over all reductions with representative sizes 2 and 3 for the large runs; they agree in every class.
+\item \emph{Enumeration.} For r <= 4 runs, every skeleton (a matching on 2r super-endpoints), every choice of which runs have size 1, and every orientation of the others was enumerated, keeping only reduced (non-merging) classes. Exactly 275 classes have PI = 2 (19, 120 and 136 with 2, 3 and 4 runs). A class with u runs of size 1 and t >= 1 runs of size >= 2 contributes C(n-u-t-1, t-1) words of size n.
+\item \emph{Sum.} $\Sigma$ over the 275 classes of C(n-u-t-1, t-1) simplifies symbolically to 7/3 n\textasciicircum{}3 - 6 n\textasciicircum{}2 - 7/3 n + 10. All the binomials are in range for n >= 9. For 3 <= n <= 40 the exact counts were also compared directly. $\blacksquare$
+\end{enumerate}
+
+\textbf{Independent cross-check.} pi2.py builds PI-2 words directly (insert β into the two PI-1 bases at all gap pairs and
+deduplicate up to relabelling). Its counts equal the formula for n = 3..40 and reproduce the authors' table for n = 2..9.
+
+\textbf{Files.} skel.py is the proof enumeration (run \texttt{python3 skel.py 4}). pi2.py is the independent construction count.
+\textbf{Novelty (2026-12-02).} The conjecture was posted 1 Dec 2026. Nothing found on lefttosolve, AI Village, GitHub, Zenodo,
+the arXiv API or a web search. The related literature (e.g. arXiv 1811.11739, equivalent insertions in DOWs) does not
+address it.
+\textbf{Honest framing.} A complete, computer-assisted proof. Step 3 relies on the authors' own theorem (maximal reductions
+are optimal); everything else is finite enumeration plus a symbolic identity. It is not Lean-formalized: the
+class-enumeration argument would need substantial formal infrastructure (DOW reductions, runs), which is not feasible
+tonight.
+
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Blue cliques and the residue of the square}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 890, p.214.}}
+\begin{abstract}
+The complement of the blue graph is G², and a blue clique is an independent set of G²; the Favaron–Mahéo–Saclé theorem residue $\leq$ α finishes.
+\end{abstract}
+Statement (WoW p.214, July 1996, Ramseyan-properties section; blue/red graphs defined in \#822):
+"If G is a regular (connected) triangle-free graph, and r the residue of the complement of the blue graph then the blue clique
+number is at least r. There are several examples in which both invariants are equal."
+With P = triangle-free graphs (\#822): a non-edge xy is blue iff G+xy is still triangle-free, i.e. x,y have no common
+neighbour. Hence complement(B(G)) = G\textasciicircum{}2 (pairs at distance <= 2), and a blue clique is exactly an independent set of G\textasciicircum{}2.
+Proof: blue clique number = alpha(G\textasciicircum{}2) >= residue(G\textasciicircum{}2) = r, by the Favaron–Mahéo–Saclé theorem residue <= independence
+number (Graffiti's \#69, proved by FMS 1991). Regularity is not needed. $\blacksquare$
+Check: verify.py confirms the identity complement(B) = G\textasciicircum{}2 and the inequality on all 420 connected regular triangle-free
+graphs of degree 2–4 with n <= 14.
+Interpretive caveat: assumes the class P in \#822 is triangle-free graphs (the hypothesis of \#888–\#891).
+Novelty: novelty.sh clean (AI Village refuted the neighbour \#889, not \#890). Honest framing: trivial corollary.
+
+
+\end{document}

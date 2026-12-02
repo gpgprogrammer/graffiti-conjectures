@@ -1,0 +1,13 @@
+n=2: 1 connected girth>=5 graphs OK
+n=3: 1 connected girth>=5 graphs OK
+n=4: 2 connected girth>=5 graphs OK
+n=5: 4 connected girth>=5 graphs OK
+n=6: 8 connected girth>=5 graphs OK
+n=7: 18 connected girth>=5 graphs OK
+n=8: 47 connected girth>=5 graphs OK
+n=9: 137 connected girth>=5 graphs OK
+n=10: 464 connected girth>=5 graphs OK
+n=11: 1793 connected girth>=5 graphs OK
+n=12: 8167 connected girth>=5 graphs OK
+ALL PASS: 10642 graphs; minimum slack 0.000000 at A_ (n=2; K2 gives equality 2=2)
+EXIT=0

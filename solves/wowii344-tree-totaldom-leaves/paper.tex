@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{Total domination of trees and the leaf–support subgraph (344)}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Not Lean-verified.} G1 \textcolor{no}{not passed}; G2 \textcolor{no}{not passed}; G3 \textcolor{no}{not passed}; G4 \textcolor{ok}{PASS}\\ Source: E. DeLaViña (Graffiti.pc), \emph{Written on the Wall II (Graffiti.pc conjectures)}, conjecture 344 (Feb 2009).}}
+\begin{abstract}
+Isolated supports give separate components of $\langle$S$\cup$L$\rangle$; with conjecture 332 and A(T) $\geq$ $\lfloor$n/2$\rfloor$ the bound follows, and K = 1 forces every non-leaf to be a support.
+\end{abstract}
+
+\textbf{Statement} (WoW II catalogue, conj. 344, Feb. 18, 2009, status OPEN):
+\begin{quote}\itshape If T is a tree on n > 2 vertices, then γt $\leq$ A(T) - 1 + number of components of $\langle$N(L) $\cup$ L$\rangle$, where L is the set of leaves of T.\end{quote}
+(N(L) = S, the support vertices; T is the complement; A is the annihilation number.)
+
+\textbf{Proof.} Let K = c($\langle$S $\cup$ L$\rangle$) and let i be the number of isolated vertices of $\langle$S$\rangle$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \emph{i <= K.} An isolated support s has no support neighbour, and its leaves are adjacent only to s. So \{s\} $\cup$ leaves(s) is a whole component of $\langle$S $\cup$ L$\rangle$, and distinct isolated supports give distinct components.
+\item \emph{Known bound} (WoW II 332, proven): γt <= (n + i)/2 (also re-proved in \#13).
+\item \emph{K >= 2.} γt <= $\lfloor$(n+i)/2$\rfloor$ <= $\lfloor$(n+K)/2$\rfloor$ <= $\lfloor$n/2$\rfloor$ - 1 + K. The last step holds for every K >= 2 and both parities of n. With Lemma B of \#13 (A(T) >= $\lfloor$n/2$\rfloor$), γt <= A(T) - 1 + K.
+\item \emph{K = 1.} Every vertex lies on a leaf-to-leaf path through supports. Since S $\cup$ L is connected and induced, every non-leaf vertex is a support. Every support is in each TDS, and S itself is a TDS when |S| >= 2, so γt = |S| <= |L| and γt <= $\lfloor$n/2$\rfloor$ <= A(T). For stars (|S| = 1), γt = 2 <= $\lfloor$n/2$\rfloor$ when n >= 4. For P3, A(T) = 2 = γt. $\blacksquare$
+\end{enumerate}
+
+\textbf{Verification.} c344.py checks each step (a)–(d) and the conjecture exactly on all trees with 3 <= n <= 18. The
+conjecture is tight (equality) on 48 trees at n = 18.
+\textbf{Novelty (2026-12-02).} The catalogue status is open. No GitHub, AI Village or lefttosolve entries; web search found nothing.
+\textbf{Honest framing.} A short corollary of the catalogue's own proven conjecture 332 plus two easy lemmas (Lemma B of \#13
+and the component count above). It is not Lean-formalized.
+
+
+\end{document}

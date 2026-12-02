@@ -1,0 +1,37 @@
+runs<= 4 PI=2 classes 275 checks 12024
+by #runs: {1: 0, 2: 19, 3: 120, 4: 136}
+skeleton count vs formula, n=3..40: True
+first values [1, 12, 54, 140, 284, 500, 802, 1204, 1720, 2364]
+symbolic polynomial (valid once all binomials are in range): 7*n**3/3 - 6*n**2 - 7*n/3 + 10
+equals 7/3 n^3 - 6 n^2 - 7/3 n + 10 ? True
+max u+t over classes (polynomial valid for n >=): 8
+EXIT=0
+2 1 formula - 
+3 12 formula 12 
+4 54 formula 54 
+5 140 formula 140 
+6 284 formula 284 
+7 500 formula 500 
+8 802 formula 802 
+9 1204 formula 1204 
+10 1720 formula 1720 
+11 2364 formula 2364 
+12 3150 formula 3150 
+13 4092 formula 4092 
+14 5204 formula 5204 
+15 6500 formula 6500 
+16 7994 formula 7994 
+17 9700 formula 9700 
+18 11632 formula 11632 
+19 13804 formula 13804 
+20 16230 formula 16230 
+21 18924 formula 18924 
+22 21900 formula 21900 
+23 25172 formula 25172 
+24 28754 formula 28754 
+25 32660 formula 32660 
+26 36904 formula 36904 
+27 41500 formula 41500 
+28 46462 formula 46462 
+29 51804 formula 51804 
+30 57540 formula 57540 

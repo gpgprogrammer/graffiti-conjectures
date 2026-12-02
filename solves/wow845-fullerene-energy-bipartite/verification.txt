@@ -1,0 +1,30 @@
+VERIFICATION RECORD — WoW 845
+date: 2026-12-02T08:02:21-05:00
+source: WoW p.188, conj. 845
+statement: Fullerene: sum of positive eigenvalues <= 1 + b(G).
+result: proved
+
+GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
+GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
+GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
+  reason: same as 860 (FKS + McClelland + 4,032,334-graph sweep with ILP)
+GATE 4 (independent exact verify script): PASS
+  last lines of verify_output.txt:
+    (1) analytic inequality holds for every n in [112, 10^7)
+       fails (needs computation) for even n in 20 .. 110
+    EXIT=0
+
+OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+
+SHA-256:
+  c7a5d63ab8bb55dbf3628c8d296653794ee5639273c99d3effb9ac0844d374ab  POST.md
+  0f703d8f01b0e5a0c05a60c43cf06809927ad35d547a1c0c933d0a5ea6187992  exact_b_cases.txt
+  32318984de371a0764635106b0c84515c76292383bcecdd435c03077fee3a6d7  meta_in.json
+  a486aca23e293d3530b3b27f4a6e729deacd94679dc9e1e4097eed722644e48f  need845_24_0.txt
+  faa7f0f8f4c4d8919c2c6844d431e1eac9ed7281b47b415ee9f8a0e31097c785  need845_28_0.txt
+  b8018566fcd0e84b35b10b59b91ea1294472b98c430a29345d686a416b409a56  need845_30_0.txt
+  906fd042f3279ef740cbdbc6075387a62c93af91dbe96f9e007b9fceb606cb3a  need845_34_0.txt
+  cdec2d50c128f80f76f31e30e19e3981ccdd6f3aec29be391c3f1c5fddadedce  sweep_logs.txt
+  3829b6512a31bd676a1bac930dbc41c2bce1b7d0e5eeafcf7ad5cb2b46f813bd  verify.py
+  31fb9a87a0f13881d2c21b1e186f72b6b3ff20f1daed4278b9c03191e4620bb8  verify_output.txt
+  82931486e760535dba70ac5a648e26dcf372668afed5a58e97a07bd06e6c5bd7  wow_page188.png

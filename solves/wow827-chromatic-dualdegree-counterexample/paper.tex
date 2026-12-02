@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Scale=0.88]
+\usepackage{amsmath,amssymb,fvextra,longtable,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ok}{HTML}{1B7F3B}\definecolor{no}{HTML}{B3261E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\sloppy
+\title{K8 and a triangle joined by one edge}
+\author{Gabe Goodhart (with Claude)}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\noindent\fbox{\parbox{0.97\linewidth}{\small \textbf{Lean-verified (all four gates).} G1 \textcolor{ok}{PASS}; G2 \textcolor{ok}{PASS}; G3 \textcolor{ok}{PASS}; G4 \textcolor{ok}{PASS}\\ Source: S. Fajtlowicz, \emph{Written on the Wall (Graffiti conjectures), July 2004 version}, conjecture 827, p.159.}}
+\begin{abstract}
+K8–K3 with one bridge has χ = 8, average dual degree 131/22 and at most two positive eigenvalues (the quadratic form is nonpositive on a codimension-2 subspace).
+\end{abstract}
+
+K8 and a triangle joined by one edge (11 vertices): chi = 8 > 131/22 + 2 = 175/22 $\approx$ 7.955
+
+\textbf{Statement} (WoW p.159, Feb 1996, connected graphs; no resolution note, while neighbours 823, 824, 826 (refuted) and
+828 (proved) are credited to Bollobás–Riordan):
+\begin{quote}\itshape 827. Chromatic number of G is not more than its average dual degree plus the number of positive eigenvalues.\end{quote}
+Dual degree of v = mean degree of its neighbours (WoW \#251–256). Eigenvalues are adjacency eigenvalues (WoW p.1).
+
+\textbf{Counterexample family.} G\_k = K\_k plus a pendant path h–p1–p2 (h a clique vertex), n = k+2.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item chi(G\_k) = k: it contains K\_k, and colours 0..k-1 on the clique with p1, p2 alternating two colours different from h's.
+\item n+(G\_k) = 2: eliminate the pendant block [[0,1],[1,0]] (inertia (1,1)). Its Schur correction on the clique is
+\end{itemize}
+  e\_h (P\textasciicircum{}\{-1\})\_\{11\} e\_h\textasciicircum{}T = 0, so the rest is the inertia of K\_k, (1, k-1). Total (2, k, 0).
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item n $\cdot$ avgdual = (k²-2k+2) + ((k-1)²+2)/k + (k+1)/2 + 2, so avgdual < k-2  ⟺  k² - 13k - 6 > 0  ⟺  k >= 14.
+\end{itemize}
+Hence chi = k > avgdual + n+ for every k >= 14. The gap tends to 1/2. Smallest member: k = 14, n = 16:
+avgdual = 671/56, n+ = 2, 14 > 783/56 $\approx$ 13.982.
+Other members: K13 + pendant P4 (n = 17) also violates (13 > 2863/221 $\approx$ 12.955).
+
+\textbf{Smaller family (found by beam search).} H\_k = K\_k and K\_3 joined by a bridge, n = k+3: chi = k, n+ = 2, and
+sum of dual degrees = k² - (2/3)k + 19/3 + 4/k, so chi > avgdual + n+  ⟺  5k² - 37k - 12 > 0  ⟺  k >= 8. The gap tends to 5/3.
+Smallest member: K8–K3, n = 11. (Also K8 + pendant diamond, n = 12.)
+
+\textbf{Verification.} verify.py (stdlib, exact): explicit colouring + clique, exact LDL\textasciicircum{}T inertia over Q, exact rational
+average dual degree, for k = 3..30. An exhaustive check of all connected graphs with n <= 9 (281,374 graphs) finds no
+violation, and neither does an exhaustive check of all 11,716,571 connected graphs on 10 vertices (304,046 needed an exact
+chromatic-number check). So K8–K3 (n = 11) is a smallest counterexample. (The screening step used floating point.)
+
+\textbf{How it was found.} The exhaustive data showed lambda1 - avgdual growing on "clique + short pendant path" graphs.
+A family scan over K\_k + pendant paths then found the violation.
+
+\textbf{Novelty (2026-12-01):} novelty.sh (lefttosolve, AI Village site + repo, GitHub), Zenodo search (all Graffiti deposits),
+the Hernández graffiti-refutation archive, the c5-k4 WoW corpus (827 = "HOLD", no verdict), OpenAlex/web search
+(Bollobás–Riordan, "On some conjectures of Graffiti", DM 179 (1998) treat this block; WoW credits them only with
+823, 824, 826, 828; full text not accessible, so check it before announcing). As far as I can find, not previously refuted.
+
+\section*{Lean statement (Spec.lean)}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
+/-
+  Graffiti, "Written on the Wall" (S. Fajtlowicz), conjecture 827 (p. 159, Feb 1996), connected graphs:
+    "Chromatic number of G is not more than its average dual degree plus the number of positive eigenvalues."
+  Dual degree of v = mean degree of the neighbours of v; eigenvalues are those of the adjacency matrix.
+  COUNTEREXAMPLE: K₈ and K₃ joined by one edge (11 vertices): χ = 8 > 131/22 + 2.
+-/
+import Mathlib
+
+open Matrix Finset
+
+namespace WoW827
+
+section general
+variable {V : Type*} [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj]
+
+/-- Dual degree: mean degree of the neighbours of `v`. -/
+noncomputable def dualDegree (v : V) : ℝ :=
+  (∑ u ∈ H.neighborFinset v, (H.degree u : ℝ)) / (H.degree v : ℝ)
+
+/-- Average dual degree. -/
+noncomputable def avgDualDegree : ℝ := (∑ v, dualDegree H v) / (Fintype.card V : ℝ)
+
+omit [Fintype V] [DecidableEq V] in
+lemma adj_isHermitian : (H.adjMatrix ℝ).IsHermitian :=
+  isHermitian_iff_isSymm.mpr (H.isSymm_adjMatrix)
+
+/-- Number of positive adjacency eigenvalues (with multiplicity). -/
+noncomputable def nPos : ℕ := (univ.filter (fun i => 0 < (adj_isHermitian H).eigenvalues i)).card
+
+end general
+
+/-- K₈ on `{0,…,7}`, a triangle on `{8,9,10}`, and the bridge `0 — 8`. -/
+def G : SimpleGraph (Fin 11) where
+  Adj i j := i ≠ j ∧ ((i.val < 8 ∧ j.val < 8) ∨ (8 ≤ i.val ∧ 8 ≤ j.val) ∨
+    (i.val = 0 ∧ j.val = 8) ∨ (i.val = 8 ∧ j.val = 0))
+  symm := ⟨fun i j ⟨h, h'⟩ => ⟨Ne.symm h, by omega⟩⟩
+  loopless := ⟨fun i h => h.1 rfl⟩
+
+instance : DecidableRel G.Adj := fun i j => by
+  unfold G; exact inferInstanceAs (Decidable (_ ∧ _))
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW827.wow827_false`. -/
+def spec : Prop :=
+  ¬ ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) [DecidableRel H.Adj],
+      2 ≤ Fintype.card V → H.Connected →
+        (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H
+
+end WoW827
+\end{Verbatim}
+Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.
+\end{document}

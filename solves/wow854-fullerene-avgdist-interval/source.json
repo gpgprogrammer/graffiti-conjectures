@@ -1,0 +1,11 @@
+{
+  "target_id": "wow854-fullerene-avgdist-interval",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 854, p.191",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "The average distance of a fullerene is not more than the number of vertices in a mean interval."
+}

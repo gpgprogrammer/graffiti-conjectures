@@ -1,0 +1,11 @@
+{
+  "target_id": "wow860-ipr-fullerene-energy-bipartite",
+  "title": "Written on the Wall (Graffiti conjectures), July 2004 version",
+  "authors": [
+    "S. Fajtlowicz"
+  ],
+  "locator": "conjecture 860, p.193",
+  "direction": "prove",
+  "url": "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/",
+  "verbatim": "The sum of positive eigenvalues of an IP isomer is at most −1 + the order of a largest bipartite subgraph."
+}
