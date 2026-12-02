@@ -4,7 +4,7 @@ This collection pairs each result with a short paper, an independent Python chec
 
 > **Honest status.** Results marked *not Lean-verified* have a written proof and a passing exact computer check, but rely on published theorems (Favaron–Mahéo–Saclé, Faria–Klein–Stehlík, McClelland) or computations (a sweep of about 4.6 million fullerenes, the independence number of the Hoffman–Singleton graph) that are not available in Mathlib. They are not claimed as machine-verified.
 
-**Full report:** [report/report.pdf](report/report.pdf) — every statement, proof, gate record and prior-art note in one document.
+**Full report:** [report/report.pdf](report/report.pdf) — every statement, proof, gate record and prior-art note in one document. **Lean-verified only:** [report/lean-verified-results.pdf](report/lean-verified-results.pdf).
 
 ## Paper Showcase
 
