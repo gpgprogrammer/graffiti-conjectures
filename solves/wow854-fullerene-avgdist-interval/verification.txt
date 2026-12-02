@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 854: average distance of a fullerene <= number of vertices in a mean interval
-date: 2026-12-02T18:17:57-05:00
+date: 2026-12-02T18:44:32-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 854, p.191 (fullerene section); intervals defined in conjecture 772, p.127
 main theorem(s): WoW854.result, WoW854.wow854, WoW854.wow854_mixed, WoW854.dist_add_one_le_card_interval
 
@@ -31,7 +31,7 @@ OVERALL: VERIFIED (all four gates passed)
 SHA-256:
   077ed9ad8636a3162f23e9c7c1a256179418ce05aaac448d148448a307e82895  Proof.lean
   78141d5666db0bef9c6222326b38e1b4b93e4e598409fa733047c7f47b5db4f1  Spec.lean
-  d5ca2ccb67d3478f1e3daab6286657b50e9c5687318bd02ec1abac6b9c082419  verify.py
+  133e903258566c90695b0726d6fb472852a7b2b8864c9b5b40fb59a4acc93c61  verify.py
   fa3527400e529ee6af06c47385b8131621c2e4a3f86520aa1be9bfd85989cc30  verify_output.txt
   b08e1c62a3d9b6ad0144d795fce7e2cfe1bb44a740db250af65e0e4d9abe855d  source_page127.png
   b46ec4e2844e54ad0f0814997f8075e601ec80c70ab69d61db0895db668ef8c8  source_page191.png

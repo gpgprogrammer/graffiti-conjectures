@@ -1,10 +1,10 @@
 VERIFICATION RECORD — Graffiti WoW 291: girth >= 5 => scope of positive eigenvalues <= size / mean gravity
-date: 2026-12-02T18:16:21-05:00
+date: 2026-12-02T18:43:08-05:00
 source: S. Fajtlowicz, Written on the Wall, conjecture 291, p.79 (girth >= 5 section); gravity matrix conj. 348 p.84; scope per BDF 1995 glossary
 main theorem(s): WoW291.result, WoW291.wow291, WoW291.eig_sq_le, WoW291.sum_nbr_deg_le
 
 GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
-  notes: Re-audit 2026-12-02: girth>=5 encoded exactly by hC3/hC4; pairwise-difference form = scope; n(n-1) mean-gravity denominator gives a stronger statement than the n^2 reading; connectedness hypothesis = WoW global convention (all graphs connected); n>=2 only excludes K1 (no positive eigenvalue); K2, P4, C5 hand-checked. | 2026-12-02: header comments expanded after ChatGPT cross-model review (connectedness convention quoted from WoW p.2 / normalisation / n>=2 notes); the spec statement itself is unchanged.
+  notes: Re-audit after ChatGPT cross-model review: connectedness hypothesis REMOVED. Cross-component gravity = 0 (Mathlib dist 0, x/0 = 0) reproduces WoW 348 exactly; n(n-1) normalisation is the strongest reading; statement implies WoW 291 under both the connected-only (WoW p.2) and all-graphs readings. Hand-checked K2, C5, P2∪P2, P3∪K1.
 GATE 2 (clean build, zero errors/warnings/sorry): PASS
   toolchain: leanprover/lean4:v4.37.0-rc1
   lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
@@ -25,8 +25,8 @@ GATE 4 (independent exact verify.py): PASS
 OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  99a2c9ccb0144a0c30ca8e3a7c39d9e11574ce8ca6f75a191a76ebee0dceb2ff  Proof.lean
-  c44de13fb266279aa25f092af611f00fd2fa41a7fe8817ba577bb1cdcf99b0ef  Spec.lean
-  6b0539cf59ec8a13cb80e3e86bdf2c1ea3365de95af7788559c1880c844372c8  verify.py
+  27f3f1a0171f53d9a67b29abf191d362695930c51f52b8eae6ca168f561efb41  Proof.lean
+  84e97ef5ef6764c14e91cfd539d6df21dc6e4d90893cc8bf8ec6030c2d39f24c  Spec.lean
+  1133bf0bb85e01950f068e6199da813ec9cfcc48e6d692b65b5438b63fd36c17  verify.py
   f64a3dd9cc5d9eedbf0348d068eef73619504daa4f255c46b03f61769bebb47a  verify_output.txt
   9e88627718dd35727269e098c77844cdbdac7176a80594bf4f288616ba635e27  source_page84.png

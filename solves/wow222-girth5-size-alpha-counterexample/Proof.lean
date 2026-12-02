@@ -237,8 +237,9 @@ theorem G_girth : 5 ≤ G.egirth := by
     · rw [Walk.cons_isCycle_iff] at hw
       have hnd := hw.1.support_nodup
       simp only [Walk.support_cons, Walk.support_nil, List.nodup_cons, List.mem_cons,
-        List.mem_singleton, not_or, List.not_mem_nil] at hnd
-      exact hnd.1.1 (G_c4 h1.symm h2 (Ne.symm hnd.2.2.1.2) h4.symm h3').symm
+        not_or, List.not_mem_nil] at hnd
+      exact absurd (G_c4 h1.symm h2 (fun h => by subst h; simp_all) h4.symm h3')
+        (fun h => by subst h; simp_all)
     · simp only [Walk.length_cons] at hlt; omega
 
 /-! ### Size -/
@@ -247,6 +248,7 @@ theorem G_sumdeg : ∑ v, G.degree v = 442 := by decide +kernel
 
 theorem G_edges : #G.edgeFinset = 221 := by
   have := G.sum_degrees_eq_twice_card_edges
+  rw [G_sumdeg] at this
   omega
 
 /-! ### Distances (exact, by BFS-layer certificates) -/
@@ -306,75 +308,80 @@ theorem hs_deg : ∀ x : Fin 96, x.val < 50 →
 
 theorem T_card : #(univ.filter (fun t : Fin 96 => t.val < 50)) = 50 := by decide +kernel
 
-/-- **α(HS) ≤ 15**, by double counting + Cauchy–Schwarz (the combinatorial Hoffman bound):
-for an independent `S ⊆ HS` with `|S| = s`, let `d(t) = |N(t) ∩ S|` for `t ∈ HS \ S`.  Then
-`Σ d = 7s` (7-regularity), `Σ d(d-1) ≤ s(s-1)` (≤ 1 common neighbour), and
-`(Σ d)² ≤ (50 - s) Σ d²` force `s² + 5s ≤ 300`, i.e. `s ≤ 15`. -/
-theorem hs_indep_le (S : Finset (Fin 96)) (hST : ∀ x ∈ S, x.val < 50)
-    (hind : ∀ x ∈ S, ∀ y ∈ S, ¬ G.Adj x y) : #S ≤ 15 := by
-  set T := univ.filter (fun t : Fin 96 => t.val < 50) with hT
-  have hsub : S ⊆ T := fun x hx => by simp [hT, hST x hx]
-  set R := T \ S with hR
-  have hRc : #R = 50 - #S := by rw [hR, card_sdiff_of_subset hsub, T_card]
-  have hs50 : #S ≤ 50 := T_card ▸ card_le_card hsub
-  set d : Fin 96 → ℕ := fun t => #(S.filter (G.Adj t)) with hd
-  -- (1) Σ_R d = 7 s
-  have h1 : ∑ t ∈ R, d t = 7 * #S := by
-    calc ∑ t ∈ R, d t = ∑ t ∈ R, ∑ x ∈ S, (if G.Adj t x then 1 else 0) := by
-          simp [hd, Finset.card_filter]
-      _ = ∑ x ∈ S, ∑ t ∈ R, (if G.Adj t x then 1 else 0) := Finset.sum_comm
-      _ = ∑ x ∈ S, 7 := by
+/-- Double counting + Cauchy–Schwarz (combinatorial Hoffman bound), for an arbitrary graph:
+let `S ⊆ T` be independent, every `x ∈ S` have exactly `k` neighbours in `T`, and any two distinct
+vertices have at most one common neighbour.  With `d(t) = |N(t) ∩ S|` on `R = T \ S`:
+`Σ d = k s`, `Σ d(d-1) ≤ s(s-1)`, and `(Σ d)² ≤ |R| Σ d²`. -/
+lemma count_bound {W : Type} [Fintype W] [DecidableEq W] (H : SimpleGraph W) [DecidableRel H.Adj]
+    (T S : Finset W) (k : ℕ) (hsub : S ⊆ T) (hind : ∀ x ∈ S, ∀ y ∈ S, ¬ H.Adj x y)
+    (hdeg : ∀ x ∈ S, #(T.filter (H.Adj x)) = k)
+    (hc4 : ∀ x y : W, x ≠ y → ∀ t t' : W, H.Adj t x → H.Adj t y → H.Adj t' x → H.Adj t' y → t = t') :
+    (k * #S) ^ 2 ≤ (#T - #S) * (#S * #S - #S + k * #S) := by
+  have hRc : #(T \ S) = #T - #S := card_sdiff_of_subset hsub
+  let d : W → ℕ := fun t => #(S.filter (H.Adj t))
+  have h1 : ∑ t ∈ T \ S, d t = k * #S := by
+    calc ∑ t ∈ T \ S, d t = ∑ t ∈ T \ S, ∑ x ∈ S, (if H.Adj t x then 1 else 0) :=
+          sum_congr rfl fun t _ => card_filter _ _
+      _ = ∑ x ∈ S, ∑ t ∈ T \ S, (if H.Adj t x then 1 else 0) := Finset.sum_comm
+      _ = ∑ x ∈ S, k := by
           refine sum_congr rfl fun x hx => ?_
-          rw [← Finset.card_filter, ← hs_deg x (hST x hx)]
+          rw [← card_filter, ← hdeg x hx]
           congr 1
           ext t
-          simp only [hR, hT, mem_filter, mem_sdiff, mem_univ, true_and]
+          simp only [mem_filter, mem_sdiff]
           constructor
           · rintro ⟨⟨ht, -⟩, hadj⟩; exact ⟨ht, hadj.symm⟩
           · rintro ⟨ht, hadj⟩
             exact ⟨⟨ht, fun htS => hind x hx t htS hadj⟩, hadj.symm⟩
-      _ = 7 * #S := by rw [sum_const, smul_eq_mul, mul_comm]
-  -- (2) Σ_R (d² - d) ≤ s² - s
-  have h2 : ∑ t ∈ R, (d t * d t - d t) ≤ #S * #S - #S := by
-    have hoff : ∀ t, d t * d t - d t =
-        ∑ p ∈ S.offDiag, (if G.Adj t p.1 ∧ G.Adj t p.2 then 1 else 0) := by
-      intro t
-      rw [← Finset.card_filter, hd]
-      simp only
-      rw [← offDiag_card]
-      congr 1
-      ext p
-      simp only [mem_offDiag, mem_filter]
-      tauto
-    simp_rw [hoff]
-    rw [Finset.sum_comm, ← offDiag_card, card_eq_sum_ones]
+      _ = k * #S := by rw [sum_const, smul_eq_mul, mul_comm]
+  have hoff : ∀ t, d t * d t - d t =
+      ∑ p ∈ S.offDiag, (if H.Adj t p.1 ∧ H.Adj t p.2 then 1 else 0) := by
+    intro t
+    rw [← card_filter, ← offDiag_card]
+    congr 1
+    ext p
+    simp only [mem_offDiag, mem_filter]
+    tauto
+  have h2 : ∑ t ∈ T \ S, (d t * d t - d t) ≤ #S * #S - #S := by
+    rw [sum_congr rfl fun t _ => hoff t, Finset.sum_comm, ← offDiag_card, card_eq_sum_ones]
     refine sum_le_sum fun p hp => ?_
-    rw [← Finset.card_filter]
+    rw [← card_filter]
     rw [mem_offDiag] at hp
     refine Finset.card_le_one.2 fun t ht t' ht' => ?_
-    simp only [mem_filter] at ht ht'
-    exact G_c4 ht.2.1 ht.2.2 hp.2.2 ht'.2.1.symm ht'.2.2.symm
-  -- (3) Cauchy–Schwarz
-  have h3 : (∑ t ∈ R, d t) ^ 2 ≤ #R * ∑ t ∈ R, d t ^ 2 := sq_sum_le_card_mul_sum_sq
-  have h4 : ∑ t ∈ R, d t ^ 2 = ∑ t ∈ R, (d t * d t - d t) + ∑ t ∈ R, d t := by
+    rw [mem_filter] at ht ht'
+    exact hc4 p.1 p.2 hp.2.2 t t' ht.2.1 ht.2.2 ht'.2.1 ht'.2.2
+  have h3 : (∑ t ∈ T \ S, d t) ^ 2 ≤ #(T \ S) * ∑ t ∈ T \ S, d t ^ 2 := sq_sum_le_card_mul_sum_sq
+  have h4 : ∑ t ∈ T \ S, d t ^ 2 = ∑ t ∈ T \ S, (d t * d t - d t) + ∑ t ∈ T \ S, d t := by
     rw [← sum_add_distrib]
     refine sum_congr rfl fun t _ => ?_
     have : d t ≤ d t * d t := Nat.le_mul_self _
     rw [sq]; omega
-  rw [h1, h4, h1, hRc] at h3
-  have hss : #S ≤ #S * #S := Nat.le_mul_self _
-  set s := #S
-  have h5 : (7 * s) ^ 2 ≤ (50 - s) * (s * s + 6 * s) := by
-    calc (7 * s) ^ 2 ≤ (50 - s) * (∑ t ∈ R, (d t * d t - d t) + 7 * s) := h3
-      _ ≤ (50 - s) * (s * s - s + 7 * s) := by gcongr
-      _ = (50 - s) * (s * s + 6 * s) := by congr 1; omega
+  rw [h4, h1, hRc] at h3
+  calc (k * #S) ^ 2 ≤ (#T - #S) * (∑ t ∈ T \ S, (d t * d t - d t) + k * #S) := h3
+    _ ≤ (#T - #S) * (#S * #S - #S + k * #S) := Nat.mul_le_mul_left _ (Nat.add_le_add_right h2 _)
+
+/-- The arithmetic step: `49 s² ≤ (50 - s)(s² - s + 7s)` forces `s ≤ 15`. -/
+lemma arith15 (s : ℕ) (hs : s ≤ 50) (h : (7 * s) ^ 2 ≤ (50 - s) * (s * s - s + 7 * s)) : s ≤ 15 := by
   by_contra hgt
   push Not at hgt
-  have hz : ((7 * s : ℕ) : ℤ) ^ 2 ≤ ((50 - s : ℕ) : ℤ) * ((s * s + 6 * s : ℕ) : ℤ) := by
-    exact_mod_cast h5
-  push_cast [hs50] at hz
-  have hs16 : (16 : ℤ) ≤ s := by exact_mod_cast hgt
-  nlinarith [mul_pos (show (0 : ℤ) < s by linarith) (show (0 : ℤ) < s * s + 5 * s - 300 by nlinarith)]
+  interval_cases s <;> omega
+
+/-- **α(HS) ≤ 15**: an independent set inside the Hoffman–Singleton part has at most 15 vertices
+(the combinatorial form of the Hoffman ratio bound `50·3/(7+3)`). -/
+theorem hs_indep_le (S : Finset (Fin 96)) (hST : ∀ x ∈ S, x.val < 50)
+    (hind : ∀ x ∈ S, ∀ y ∈ S, ¬ G.Adj x y) : #S ≤ 15 := by
+  have hsub : S ⊆ univ.filter (fun t : Fin 96 => t.val < 50) := fun x hx => by simp [hST x hx]
+  have hdeg : ∀ x ∈ S, #((univ.filter (fun t : Fin 96 => t.val < 50)).filter (G.Adj x)) = 7 := by
+    intro x hx
+    rw [filter_filter]
+    exact hs_deg x (hST x hx)
+  have hc4 : ∀ x y : Fin 96, x ≠ y → ∀ t t' : Fin 96, G.Adj t x → G.Adj t y → G.Adj t' x →
+      G.Adj t' y → t = t' := fun x y hxy t t' h1 h2 h3 h4 =>
+    (G_c4 h1 h2 hxy h3.symm h4.symm).symm
+  have key := count_bound G _ S 7 hsub hind hdeg hc4
+  rw [T_card] at key
+  have hs50 : #S ≤ 50 := T_card ▸ card_le_card hsub
+  exact arith15 _ hs50 key
 
 theorem indep_le (S : Finset (Fin 96)) (hS : G.IsIndepSet S) : #S ≤ 38 := by
   have hind : ∀ x ∈ S, ∀ y ∈ S, ¬ G.Adj x y := by
@@ -392,7 +399,7 @@ theorem indep_le (S : Finset (Fin 96)) (hS : G.IsIndepSet S) : #S ≤ 38 := by
             simp only [coe_range, Set.mem_Iio]
             omega
           · intro v hv w hw hvw
-            simp only [coe_filter, Set.mem_setOf_eq, not_lt] at hv hw
+            rw [mem_coe, mem_filter, not_lt] at hv hw
             by_contra hne
             exact hind v hv.1 w hw.1 (path_adj v w hv.2 hw.2 hvw hne)
       _ = 23 := card_range 23
@@ -410,6 +417,11 @@ theorem G_indepNum : G.indepNum = 38 := by
 
 /-! ## The refutation -/
 
+/-- Summary of the certified invariants of the counterexample. -/
+theorem G_summary : 5 ≤ G.egirth ∧ G.Connected ∧ Fintype.card (Fin 96) = 96 ∧
+    #G.edgeFinset = 221 ∧ G.indepNum = 38 ∧ ∑ u, ∑ v, G.dist u v = 153452 :=
+  ⟨G_girth, G_conn, Fintype.card_fin 96, G_edges, G_indepNum, G_wiener⟩
+
 /-- **WoW 222 is false.** The Hoffman–Singleton graph with a pendant 46-vertex path has girth ≥ 5,
 is connected, and has `size/α = 221/38 > n/avgdist = 96·9120/153452`. -/
 theorem wow222_false : ¬ Conjecture222 := by
@@ -419,12 +431,33 @@ theorem wow222_false : ¬ Conjecture222 := by
   rw [avgDist, hW, G_edges, G_indepNum] at key
   norm_num at key
 
-/-- The statement: the conjecture is refuted. -/
-def spec : Prop := ¬ Conjecture222
+/-- **WoW 222 is false, witnessed by this specific graph.** The conjecture fails, and the 96-vertex
+graph `G` (Hoffman–Singleton graph with a 46-vertex pendant path) is a counterexample: it is connected,
+has girth at least 5, and size / independence > n / average distance. -/
+theorem wow222_witness :
+    ¬ Conjecture222 ∧
+    (5 ≤ G.egirth ∧ G.Connected ∧
+      (Fintype.card (Fin 96) : ℝ) / avgDist G < (#G.edgeFinset : ℝ) / (G.indepNum : ℝ)) := by
+  refine ⟨wow222_false, G_girth, G_conn, ?_⟩
+  have hW : ∑ u, ∑ v, (G.dist u v : ℝ) = 153452 := by exact_mod_cast G_wiener
+  rw [avgDist, hW, G_edges, G_indepNum]
+  norm_num
 
-theorem result : spec := wow222_false
+
+set_option linter.unusedVariables false in
+/-- The statement proved in Proof.lean as `WoW222.wow222_witness`. -/
+def spec : Prop :=
+  ¬ Conjecture222 ∧
+    (5 ≤ G.egirth ∧ G.Connected ∧
+      (Fintype.card (Fin 96) : ℝ) / avgDist G < (#G.edgeFinset : ℝ) / (G.indepNum : ℝ))
+
+/-- `Spec.lean`'s statement, proved. -/
+theorem result : spec   := by
+  unfold spec
+  exact wow222_witness
 
 end WoW222
-
 #print axioms WoW222.wow222_false
+#print axioms WoW222.wow222_witness
+
 #print axioms WoW222.result

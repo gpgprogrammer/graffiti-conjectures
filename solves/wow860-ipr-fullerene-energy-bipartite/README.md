@@ -14,7 +14,7 @@ The sum of positive eigenvalues of an IP isomer is at most −1 + the order of a
 
 ## Verification
 
-Not Lean-verified: needs Faria-Klein-Stehlik bipartization theorem and McClelland's energy bound, plus a 578,806-graph floating-point sweep; none formalizable tonight. Gate 4 (independent check) passed; see verification.txt.
+Not Lean-verified: Lean-checked CONDITIONALLY for n ≥ 142 (theorem WoW860.wow860_of_FKS): the analytic step is machine-checked (McClelland's bound is proved in Lean), with the Faria–Klein–Stehlík bipartization theorem as an explicit hypothesis. The finite sweep of all IPR fullerenes with 60 ≤ n ≤ 140 is computational only. Fullerenes are not defined in Lean; the theorem covers every cubic graph satisfying the FKS conclusion.. Gate 4 (independent check) passed; see verification.txt.
 
 ## Reproduce
 

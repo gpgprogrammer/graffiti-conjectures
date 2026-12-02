@@ -17,27 +17,18 @@
 Every interval [u,v] contains a geodesic, so |[u,v]| $\geq$ d(u,v)+1 for every connected graph.
 \end{abstract}
 
-\textbf{Statement} (Fajtlowicz, Written on the Wall, conj. 854, p.191, fullerene section, \textasciitilde{}1996):
+\textbf{Statement} (Fajtlowicz, Written on the Wall, conj. 854, p.191, fullerene section):
 \begin{quote}\itshape 854. The average distance of a fullerene is not more than the number of vertices in a mean interval. Intervals are defined in 772.\end{quote}
-WoW 772 (p.127): the interval [u,v] is the set of all vertices x with d(u,x) + d(x,v) = d(u,v).
 
-\textbf{Theorem.} For every finite connected graph G and every pair of vertices u, v: d(u,v) + 1 <= |[u,v]|.
-Hence for every averaging convention (distinct pairs, or all n\textasciicircum{}2 ordered pairs):
-average distance <= (mean interval size) - 1 < mean interval size. Fullerenes are a special case.
+WoW 772: the interval [u,v] is the set of all vertices x with d(u,x) + d(x,v) = d(u,v).
 
-\textbf{Proof.} Take a shortest u–v path u = x\_0, x\_1, ..., x\_d = v (d = d(u,v)). Its d+1 vertices are distinct. For each
-x\_i: d(u,x\_i) <= i and d(x\_i,v) <= d - i (sub-walks), while d(u,v) <= d(u,x\_i) + d(x\_i,v) (triangle inequality).
-So d(u,x\_i) + d(x\_i,v) = d(u,v) and x\_i $\in$ [u,v]. Thus |[u,v]| >= d(u,v) + 1. Average over pairs. $\blacksquare$
+\textbf{Theorem.} For every finite connected graph and every pair u, v: d(u,v) + 1 $\leq$ |[u,v]|. Consequently, when distances and interval sizes are averaged over the SAME set of pairs (any nonempty set, e.g. all distinct pairs or all n² pairs), average distance $\leq$ (mean interval size) - 1. If distance is averaged over distinct pairs but intervals over all n² pairs (a mixed convention), the conjecture's inequality still holds (Lean theorem \texttt{wow854\_mixed}), though not necessarily with the margin of 1. Fullerenes are a special case.
 
-\textbf{Lean 4.} solves/wow854-fullerene-avgdist-interval/Proof.lean: \texttt{WoW854.dist\_add\_one\_le\_card\_interval} (pairwise)
-and \texttt{WoW854.wow854} (any nonempty pair set P). 0 errors, 0 warnings, axioms [propext, Classical.choice, Quot.sound].
-\textbf{Exact check.} verify.py covers every fullerene with 20 <= n <= 60 (buckygen) and every connected graph with n <= 8,
-under both conventions.
-\textbf{Novelty (2026-12-02).} novelty.sh found nothing on lefttosolve (only Erdős 854), the AI Village site and repo, GitHub,
-or TAKEN. Zenodo and web search: none. Not covered by the leepokai or AV fullerene work (AV did 841-843, 848-851, 855, 858,
-861, 862).
-\textbf{Honest framing.} Trivial. The conjectured inequality holds with room to spare (difference >= 1) for all graphs,
-because an interval always contains a geodesic. It is a correct resolution of an unclaimed WoW entry, not a deep result.
+\textbf{Proof.} Take a shortest path u = x\_0, …, x\_d = v. Its d + 1 vertices are distinct, and each x\_i satisfies d(u,x\_i) + d(x\_i,v) = d by the triangle inequality and the sub-path lengths, so all lie in [u,v]. Average over pairs. For the mixed convention, with S the total distance over distinct pairs, mean interval (all pairs) $\geq$ S/n² + 1 $\geq$ S/(n(n-1)), since S $\leq$ n(n-1)². $\blacksquare$
+
+\textbf{Verification.} Lean 4: all four gates, plus a cross-model review by ChatGPT. Independent checker \texttt{verify.py}: the pairwise lemma and both same-set conventions on every fullerene with 20 $\leq$ n $\leq$ 60 (5,770 graphs, counts asserted against OEIS A007894) and every connected graph with n $\leq$ 8, exact arithmetic.
+
+\textbf{Honest framing.} Elementary: an interval always contains a geodesic. It is a correct resolution of an open WoW entry, not a deep result.
 
 \section*{Lean statement (Spec.lean)}
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]

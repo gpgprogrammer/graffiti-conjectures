@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 716: diameter - radius <= matching number
-date: 2026-12-02T17:31:30-05:00
+date: 2026-12-02T18:44:10-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 716, p.106
 main theorem(s): WoW716.result, WoW716.wow716
 
@@ -27,6 +27,6 @@ OVERALL: VERIFIED (all four gates passed)
 SHA-256:
   6e378d82d34c22982fa43b8df8ae7be35f4ddfc7d72e4708ad8370fd727efb55  Proof.lean
   7d92705bf626ccb413e8476232614e2dd77e24bc268769dcba65dff19e868570  Spec.lean
-  0a08cf305842cd4bd0399998209fcebca4cfb2092dbc98480e8f67ce442f2c0b  verify.py
+  01e9767dc71d820d899b2e90bff69209728717a0a739f05302dd1a5e57074cf4  verify.py
   6f7edd8e4ac45f79c99b1f5d492fb3a36690ab4fbc575f5cc7e6e007635c1f01  verify_output.txt
   a6d1907c8c921d6aa79436a5183a3eff668f95ca92090a4aa40f58000d08d7b3  source_page106.png

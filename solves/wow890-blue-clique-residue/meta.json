@@ -24,7 +24,7 @@
     "4_verify_py": true
   },
   "axioms": null,
-  "why_not_lean": "needs the Favaron-Maheo-Sacle theorem residue <= independence number, not in Mathlib",
+  "why_not_lean": "Lean-checked CONDITIONALLY (theorem WoW890.wow890_of_FMS): every step is machine-checked, with the Favaron–Mahéo–Saclé theorem (residue ≤ independence number, J. Graph Theory 15, 1991) as an explicit hypothesis hFMS. Full verification would need FMS itself formalized.",
   "driver_model": "claude-opus-5-5",
   "referee_model": null
 }

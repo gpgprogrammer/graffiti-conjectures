@@ -47,4 +47,5 @@ def spec : Prop :=
         (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H) ∧
     (G.Connected ∧ 2 ≤ Fintype.card (Fin 11) ∧
       (avgDualDegree G + nPos G : ℝ) < (G.chromaticNumber.toNat : ℝ))
+
 end WoW827

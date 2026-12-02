@@ -16,13 +16,29 @@
 \begin{abstract}
 Girth $\geq$ 5 makes second neighbourhoods disjoint, so every eigenvalue satisfies λ² $\leq$ n-1 and $\Sigma$d² $\leq$ n(n-1); mean gravity $\leq$ 4m²/(n²(n-1)) then closes the inequality.
 \end{abstract}
-Statement (WoW p.79, girth >= 5 section; passed the 1990–91 test): "If girth is >= 5 then the scope of positive eigenvalues <= size / mean gravity."
-Gravity(u,v) = deg u $\cdot$ deg v / ((n-1) dist(u,v)) (WoW p.84). Scope = max - min.
-Proof: scope <= lambda\_1 <= sqrt(m) (Nosal, triangle-free). dist >= 1 gives mean gravity <= 4m²/(n(n-1)²), so size/mean gravity >= n(n-1)²/(4m).
-It therefore suffices that 4m\textasciicircum{}\{3/2\} <= n(n-1)², which follows from Reiman's bound m <= (n/4)(1+sqrt(4n-3)) for C4-free graphs, for all n >= 5.
-For n <= 4 the graphs are forests (K2, P3, P4, K1,3), checked directly. The n² averaging only enlarges the right-hand side.
-Numerics: every girth-5 connected graph with n <= 12 has slack >= 1. Novelty: novelty.sh + web search clean. agnt-gg proved the
-neighbours 290/292/295, but not 291. Elementary.
+
+\textbf{Statement} (Fajtlowicz, Written on the Wall, p.79, girth $\geq$ 5 section):
+\begin{quote}\itshape 291. If girth is $\geq$ 5 then the scope of positive eigenvalues $\leq$ the size / mean gravity.\end{quote}
+
+Eigenvalues are adjacency eigenvalues; scope = largest minus smallest positive eigenvalue; size = number of edges.
+Gravity (WoW 348): entry (u,v) is 0 if u = v or u, v lie in different components, and deg u $\cdot$ deg v / ((n-1) d(u,v)) otherwise.
+Mean gravity = mean over ordered pairs of distinct vertices. (The n² "mean matrix entry" reading gives a smaller mean, so it is implied.)
+
+\textbf{Theorem.} For every finite simple graph G with n $\geq$ 2 and girth $\geq$ 5 (connected or not), and all positive eigenvalues λ, μ:
+λ - μ $\leq$ size / mean gravity.
+
+\textbf{Proof} (this is the argument formalized in Lean).
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \emph{Second neighbourhoods are disjoint.} With no triangles and no 4-cycles, the neighbours of distinct neighbours of v are distinct, so $\Sigma$\_\{w$\sim$v\} deg w $\leq$ n - 1 for every v.
+\item \emph{Eigenvalue bound.} Take an eigenvector x and a coordinate v with |x\_v| maximal. From A²x = λ²x, λ²|x\_v| $\leq$ $\Sigma$\_\{w$\sim$v\} $\Sigma$\_\{u$\sim$w\} |x\_u| $\leq$ ($\Sigma$\_\{w$\sim$v\} deg w)|x\_v| $\leq$ (n-1)|x\_v|, so λ² $\leq$ n - 1.
+\item \emph{Degree sums.} Summing step 1 over v gives $\Sigma$ deg² $\leq$ n(n-1). With S = $\Sigma$ deg = 2m, Cauchy–Schwarz gives S² $\leq$ n $\Sigma$ deg², so 4m² $\leq$ n²(n-1).
+\item \emph{Gravity bound.} Every pair in the same component has d $\geq$ 1; pairs in different components contribute 0. So $\Sigma$\_\{u$\neq$v\} gravity $\leq$ (S² - $\Sigma$ deg²)/(n-1) $\leq$ (S² - S²/n)/(n-1), giving mean gravity $\leq$ 4m²/(n²(n-1)).
+\item \emph{Conclusion.} A positive eigenvalue forces an edge, so m > 0 and mean gravity > 0. Since 0 < μ $\leq$ λ, the scope is at most λ, so it suffices to show λ $\cdot$ mean gravity $\leq$ m, and by step 4 it suffices that 4mλ $\leq$ n²(n-1). Squaring: (4mλ)² = 4 $\cdot$ (4m²) $\cdot$ λ² $\leq$ 4 $\cdot$ n²(n-1) $\cdot$ (n-1) by steps 2 and 3, and 4n²(n-1)² $\leq$ (n²(n-1))² because n² $\geq$ 4. $\blacksquare$
+\end{enumerate}
+
+\textbf{Verification.} Lean 4: all four gates (statement audited blind twice, plus a cross-model review by ChatGPT; the connectedness hypothesis was removed after that review). Independent checker \texttt{verify.py}: every connected graph of girth $\geq$ 5 with 2 $\leq$ n $\leq$ 12 (11,965 graphs, counts asserted against an independent census), under both the n(n-1) and n² normalisations. Eigenvalues there are computed numerically (numpy float64), so this check is numerical, not exact; the Lean proof is exact.
+
+\textbf{Novelty.} Listed as open in the Aouchiche–Hansen 2010 survey and in the c5-k4 corpus; agnt-gg/graffiti-lean proved the neighbouring 290, 292 and 295 but not 291. No prior resolution found.
 
 \section*{Lean statement (Spec.lean)}
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
@@ -32,9 +48,10 @@ neighbours 290/292/295, but not 291. Elementary.
   scope = largest minus smallest positive adjacency eigenvalue; size = number of edges;
   Gravity(u,v) = deg(u) deg(v) / ((n-1) dist(u,v)) (WoW 348), mean over ordered pairs of distinct vertices.
   Girth >= 5: no 3-cycles and no 4-cycles (adjacency form).
-  Connectedness is the source's own convention, WoW p. 2: "All conjectures are restricted to graphs in
-  which all involved concepts are well defined, so for example conjectures involving distance are only
-  for connected graphs." Gravity is defined through distance (WoW 348), so 291 concerns connected graphs.
+  NO connectedness hypothesis: the theorem holds for every finite simple graph of girth >= 5. For a
+  disconnected graph the gravity of a pair in different components is 0, exactly as in WoW 348
+  ("0 if u and v are in different components"); Lean's dist = 0 and x / 0 = 0 give the same value.
+  (WoW p. 2 restricts distance conjectures to connected graphs; this statement covers both readings.)
   Normalisation: mean gravity divides by n(n-1) (distinct pairs). The n^2 "mean matrix entry" reading
   gives a smaller mean, hence a larger right-hand side, so this statement implies that reading.
   n >= 2 only excludes K1, which has no positive eigenvalue (the statement is empty there).
@@ -66,7 +83,7 @@ def size : ℕ := G.edgeFinset.card
 set_option linter.unusedVariables false in
 /-- The statement proved in Proof.lean as `WoW291.wow291`. -/
 def spec : Prop :=
-  ∀ (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
+  ∀ (h2 : 2 ≤ Fintype.card V)
     (hC3 : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj a c)
     (hC4 : ∀ a b c d, G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a = c ∨ b = d)
     (i j : V) (hi : 0 < eig G i) (hj : 0 < eig G j),

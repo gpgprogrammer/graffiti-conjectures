@@ -16,13 +16,16 @@
 \begin{abstract}
 diam $\leq$ 2$\cdot$rad gives diam - rad $\leq$ $\lfloor$diam/2$\rfloor$, and alternate edges of a diametral path form a matching of that size.
 \end{abstract}
-Statement (WoW p.106): "the diameter - radius <= the matching number."  (G connected)
-Proof: for a diametral pair x,y and any vertex c, ecc(c) >= max(d(c,x),d(c,y)) >= D/2, so r >= ceil(D/2) and D - r <= floor(D/2).
-A shortest x–y path has D edges, and every other edge of it gives a matching of size ceil(D/2) >= floor(D/2). So D - r <= mu(G). $\blacksquare$
-Fajtlowicz's follow-up question (which graphs have spanning trees with the same radius / matching) is not addressed.
-Novelty: novelty.sh + web search clean. Elementary.
 
-Exact check: verify.py (stdlib) verifies the theorem and both lemmas on all labelled connected graphs, n <= 6. Equality D - r = mu occurs (e.g. P3).
+\textbf{Statement} (Fajtlowicz, Written on the Wall, p.106):
+\begin{quote}\itshape 716. The diameter - radius $\leq$ the matching number. (G connected.)\end{quote}
+
+\textbf{Proof.} Let x, y realise the diameter D. For any vertex c, D $\leq$ d(x,c) + d(c,y), so ecc(c) $\geq$ D/2; hence the radius r $\geq$ $\lceil$D/2$\rceil$ and D - r $\leq$ $\lfloor$D/2$\rfloor$. A shortest x–y path has D edges, and taking every other edge gives a matching with $\lfloor$D/2$\rfloor$ edges (the Lean proof uses the edges between path vertices 2i and 2i+1). So D - r $\leq$ $\lfloor$D/2$\rfloor$ $\leq$ matching number. $\blacksquare$
+Fajtlowicz's follow-up question (which graphs have spanning trees with the same radius or matching number) is not addressed.
+
+\textbf{Verification.} Lean 4: all four gates, plus a cross-model review by ChatGPT. Independent checker \texttt{verify.py}: every connected graph with 1 $\leq$ n $\leq$ 9 (273,193 graphs, counts asserted against OEIS A001349); diameter and radius by BFS, maximum matching by networkx, cross-checked by exhaustive search for n $\leq$ 7. Equality D - r = matching number occurs (e.g. P3).
+
+\textbf{Novelty.} No prior resolution found.
 
 \section*{Lean statement (Spec.lean)}
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]

@@ -14,7 +14,7 @@ The sum of positive eigenvalues of any fullerene is at most 1 + the order of a l
 
 ## Verification
 
-Not Lean-verified: same as 860 (FKS + McClelland + 4,032,334-graph sweep with ILP). Gate 4 (independent check) passed; see verification.txt.
+Not Lean-verified: Lean-checked CONDITIONALLY for n ≥ 112 (theorem WoW845.wow845_of_FKS): the analytic step is machine-checked (McClelland's bound is proved in Lean), with the Faria–Klein–Stehlík bipartization theorem as an explicit hypothesis. The finite sweep of all fullerenes with 20 ≤ n ≤ 110 is computational only. Fullerenes are not defined in Lean; the theorem covers every cubic graph satisfying the FKS conclusion.. Gate 4 (independent check) passed; see verification.txt.
 
 ## Reproduce
 

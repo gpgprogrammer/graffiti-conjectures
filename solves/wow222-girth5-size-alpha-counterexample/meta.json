@@ -9,22 +9,26 @@
   "source_location": "conjecture 222, p.74",
   "result_type": "Counterexample",
   "plain_english_summary": "The Hoffman–Singleton graph with a 46-vertex pendant path (n = 96) has size/α = 221/38 > n/avgdist.",
-  "main_theorem_name": null,
-  "lean_version": null,
-  "mathlib_revision": null,
-  "verified_date": null,
+  "main_theorem_name": "WoW222.wow222_witness",
+  "lean_version": "4.37.0-rc1",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "verified_date": "2026-12-02",
   "statement_markdown": "If girth ≥ 5 then size / independence ≤ n / average distance.",
   "check_summary": "independent exact checker: see verify.py / verify_output.txt",
   "user_number": "#10",
-  "lean_verified": false,
+  "lean_verified": true,
   "gates": {
-    "1_statement_audit": false,
-    "2_clean_build": false,
-    "3_axioms": false,
+    "1_statement_audit": true,
+    "2_clean_build": true,
+    "3_axioms": true,
     "4_verify_py": true
   },
-  "axioms": null,
-  "why_not_lean": "needs alpha(Hoffman-Singleton)=15 and a 96-vertex distance computation in the Lean kernel; not attempted",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "why_not_lean": null,
   "driver_model": "claude-opus-5-5",
-  "referee_model": null
+  "referee_model": "claude (blind sub-agent auditor)"
 }

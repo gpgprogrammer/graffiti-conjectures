@@ -16,14 +16,21 @@
 \begin{abstract}
 dist $\geq$ 1 bounds mean gravity by S²/(n(n-1)²), dist $\leq$ n-1 bounds mean distance, and S $\leq$ n(n-1).
 \end{abstract}
-Statement (WoW p.78, "Conjectures for arbitrary graphs (246:274)"): "(mean Gravity)(mean distance) <= sum of degrees."
-G connected, Gravity(u,v) = deg u deg v / ((n-1) dist(u,v)).
-Proof: dist >= 1 gives mean Gravity <= (sum deg)\textasciicircum{}2 / ((n-1) n (n-1)) = 4m\textasciicircum{}2/(n(n-1)\textasciicircum{}2). The Wiener index is at most that of a spanning tree,
-which is at most W(P\_n) = C(n+1,3), so mean distance <= (n+1)/3. Product <= 4m\textasciicircum{}2(n+1)/(3n(n-1)\textasciicircum{}2) <= 2m iff 2m(n+1) <= 3n(n-1)\textasciicircum{}2,
-which holds because m <= n(n-1)/2 and n+1 <= 3(n-1) for n >= 2. The n\textasciicircum{}2-average conventions only decrease the left-hand side. $\blacksquare$
-Generalizes \#300 (trees). Novelty: novelty.sh + web search clean. Elementary.
 
-Exact check: verify.py (stdlib, exact rationals) verifies the inequality under all four averaging conventions, and both lemmas, on all labelled connected graphs with n <= 6. The worst ratio LHS/RHS is exactly 1/n, attained by K\_n.
+\textbf{Statement} (Fajtlowicz, Written on the Wall, p.78, "Conjectures for arbitrary graphs (246:274)"):
+\begin{quote}\itshape 271. (mean Gravity)(mean distance) $\leq$ sum of degrees.\end{quote}
+
+G connected (WoW p.2: distance conjectures are for connected graphs), n $\geq$ 2. Gravity as in WoW 348; means over ordered pairs of distinct vertices.
+
+\textbf{Proof} (the argument formalized in Lean).
+Let S = $\Sigma$ deg. Since d(u,v) $\geq$ 1, mean gravity $\leq$ S²/(n(n-1)²). Every distance is at most n - 1, so mean distance $\leq$ n - 1. Hence the product is at most S²/(n(n-1)) $\leq$ S, because S $\leq$ n(n-1). $\blacksquare$
+(The Lean file also proves the statement for every averaging denominator $\geq$ n(n-1), covering the n² reading.)
+
+Note: 271 does not imply WoW 300. Restricted to trees it gives (mean gravity)(mean distance) $\leq$ 2(n-1), whereas 300 asks for $\leq$ n - 1. (Thanks to the ChatGPT referee for catching an earlier wrong remark here.)
+
+\textbf{Verification.} Lean 4: all four gates, plus a cross-model review by ChatGPT. Independent checker \texttt{verify.py}: every connected graph with 2 $\leq$ n $\leq$ 9 (273,192 graphs, counts asserted against OEIS A001349), exact rational arithmetic, under the distinct-pair, n² and both mixed averaging conventions. The largest ratio LHS/RHS found is 1/2 (at K2).
+
+\textbf{Novelty.} No prior resolution found.
 
 \section*{Lean statement (Spec.lean)}
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]

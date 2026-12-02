@@ -62,3 +62,5 @@ print(f"L={L}: n={n}, size m={m}, alpha={alpha}, Wiener W={W}, girth=5")
 print(f"  size/independence           = {lhs} = {float(lhs):.6f}")
 print(f"  n/avgdist (pairs average)   = {rhs_pairs} = {float(rhs_pairs):.6f}  ->", "VIOLATED" if lhs > rhs_pairs else "holds")
 print(f"  n/avgdist (n^2 average)     = {rhs_sq} = {float(rhs_sq):.6f}  ->", "VIOLATED" if lhs > rhs_sq else "holds")
+assert m == 221 and alpha == 38 and W == 76726 and lhs > rhs_pairs and lhs > rhs_sq
+print("ALL PASS: WoW 222 counterexample verified exactly (alpha = 38, m = 221, Wiener = 76726; violated under both averaging conventions)")

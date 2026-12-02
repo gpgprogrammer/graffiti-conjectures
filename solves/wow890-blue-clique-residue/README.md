@@ -14,7 +14,7 @@ For regular triangle-free G, the blue clique number is at least the residue of t
 
 ## Verification
 
-Not Lean-verified: needs the Favaron-Maheo-Sacle theorem residue <= independence number, not in Mathlib. Gate 4 (independent check) passed; see verification.txt.
+Not Lean-verified: Lean-checked CONDITIONALLY (theorem WoW890.wow890_of_FMS): every step is machine-checked, with the Favaron–Mahéo–Saclé theorem (residue ≤ independence number, J. Graph Theory 15, 1991) as an explicit hypothesis hFMS. Full verification would need FMS itself formalized.. Gate 4 (independent check) passed; see verification.txt.
 
 ## Reproduce
 

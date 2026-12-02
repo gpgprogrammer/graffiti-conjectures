@@ -1,26 +1,33 @@
-VERIFICATION RECORD — WoW 222
-date: 2026-12-02T08:02:22-05:00
-source: WoW p.74, conj. 222
-statement: Girth >= 5: size/independence <= n/average distance.
-result: disproved (HS + pendant path; excluded from count by user)
+VERIFICATION RECORD — Graffiti WoW 222 is false: size/α > n/average distance (Hoffman–Singleton graph + 46-vertex path)
+date: 2026-12-02T18:45:20-05:00
+source: S. Fajtlowicz, Written on the Wall, conj. 222, p.74 (girth ≥ 5 section)
+main theorem(s): WoW222.result, WoW222.wow222_witness, WoW222.wow222_false
 
-GATE 1 (blind statement-fidelity audit of a Lean statement): NOT PASSED — no Lean formalization exists.
-GATE 2 (clean Lean build): NOT PASSED — no Proof.lean.
-GATE 3 (#print axioms): NOT PASSED — no Proof.lean.
-  reason: needs alpha(Hoffman-Singleton)=15 and a 96-vertex distance computation in the Lean kernel; not attempted
-GATE 4 (independent exact verify script): PASS
-  last lines of verify_output.txt:
-      size/independence           = 221/38 = 5.815789
-      n/avgdist (pairs average)   = 218880/38363 = 5.705497  -> VIOLATED
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL
+  notes: Blind audit: Conjecture222 = connected, egirth ≥ 5, edges/indepNum ≤ n/avgDist; avgDist over all ordered pairs / n(n-1) equals the mean over distinct pairs (diagonal distance 0); (a) correct negation, (b) strict violation for the explicit G. Auditor's own script: 96 vertices, 221 edges, HS = Robertson construction on 0–49, path 0–50–…–95, girth ≥ 5, connected, Wiener sum 153452, I38 independent.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean -DwarningAsError=true ../wow222-girth5-size-alpha-counterexample/Proof.lean
+  compiler output:
+    'WoW222.wow222_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW222.wow222_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'WoW222.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
       n/avgdist (n^2 average)     = 221184/38363 = 5.765555  -> VIOLATED
+    ALL PASS: WoW 222 counterexample verified exactly (alpha = 38, m = 221, Wiener = 76726; violated under both averaging conventions)
     EXIT=0
 
-OVERALL: NOT VERIFIED under the Lean protocol (informal proof + computational check only).
+OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  a2974108121271d195de368c73ba92cf92d4b81d8c64676bf66f6263c62c0364  POST.md
-  278b44f4a336c8e55d32959d6924ea1dbfb7f80f9e35391c93655db29074b0f4  counterexample.png
-  6ac3ac1bb87b15c67df9b7c39bf79bb991386995c60f1073495f34a646473ad8  meta_in.json
-  910b36683363ecbb76baaaac5ff337cb7f06a988986f981f20e2fceb7fc00d69  verify.py
-  f80a9a1637ab86b228d10f62644aa3e24f6c965e59b059db574f7a1b4f6bd29b  verify_output.txt
-  e08753e9b2ea9062d5a43c3f9bc2067a9f5516e1ab100fd188158d2e0ed8f192  wow_page74.png
+  2c2128a4db30c337f4714a747192cb04e7b2f4a91a688073be36c029fb96fa45  Proof.lean
+  90c4dc315a2e4a9c235716614ba3a0a3e631d067cf1361a70dfb17524a1dbdd8  Spec.lean
+  d30c3142346fab6c04c9936b0352ee8d2b75f85bca33b81ad2c17245bca233e8  verify.py
+  81c1b92323649b029664767959c8dba97499c360ddd91acf0671f65b9c972170  verify_output.txt

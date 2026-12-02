@@ -17,42 +17,33 @@
 K8–K3 with one bridge has χ = 8, average dual degree 131/22 and at most two positive eigenvalues (the quadratic form is nonpositive on a codimension-2 subspace).
 \end{abstract}
 
-K8 and a triangle joined by one edge (11 vertices): chi = 8 > 131/22 + 2 = 175/22 $\approx$ 7.955
+K8 and a triangle joined by one edge (11 vertices): χ = 8 > 131/22 + 2 = 175/22 $\approx$ 7.955.
 
-\textbf{Statement} (WoW p.159, Feb 1996, connected graphs; no resolution note, while neighbours 823, 824, 826 (refuted) and
-828 (proved) are credited to Bollobás–Riordan):
+\textbf{Statement} (Fajtlowicz, Written on the Wall, p.159, Feb 1996, connected graphs):
 \begin{quote}\itshape 827. Chromatic number of G is not more than its average dual degree plus the number of positive eigenvalues.\end{quote}
-Dual degree of v = mean degree of its neighbours (WoW \#251–256). Eigenvalues are adjacency eigenvalues (WoW p.1).
 
-\textbf{Counterexample family.} G\_k = K\_k plus a pendant path h–p1–p2 (h a clique vertex), n = k+2.
+Dual degree of v = mean degree of its neighbours (WoW \#251–256); average dual degree = mean over all vertices. Eigenvalues are adjacency eigenvalues, counted with multiplicity.
+
+\textbf{Counterexample.} G = K8 on vertices 0–7, K3 on 8–10, and the bridge 0–8 (n = 11, 32 edges).
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
-\item chi(G\_k) = k: it contains K\_k, and colours 0..k-1 on the clique with p1, p2 alternating two colours different from h's.
-\item n+(G\_k) = 2: eliminate the pendant block [[0,1],[1,0]] (inertia (1,1)). Its Schur correction on the clique is
+\item χ(G) = 8: G contains K8, and 8 colours suffice (colour the triangle avoiding vertex 0's colour on vertex 8).
+\item Average dual degree: vertex 0 has 52/8, vertices 1–7 have 50/7 each, vertex 8 has 12/3, vertices 9 and 10 have 5/2 each; total 131/2, mean 131/22.
+\item At most 2 positive eigenvalues: on the subspace where the coordinates sum to 0 separately on each clique (codimension 2), the quadratic form is xᵀAx = -$\Sigma$ x\_v² + 2x\_0x\_8 = -(x\_0 - x\_8)² - $\Sigma$\_\{v$\neq$0,8\} x\_v² $\leq$ 0. If A had 3 positive eigenvalues, their span would meet this subspace in a nonzero vector with xᵀAx > 0, a contradiction. (Exact LDLᵀ inertia gives exactly 2.)
 \end{itemize}
-  e\_h (P\textasciicircum{}\{-1\})\_\{11\} e\_h\textasciicircum{}T = 0, so the rest is the inertia of K\_k, (1, k-1). Total (2, k, 0).
+Hence avgdual + n₊ $\leq$ 131/22 + 2 = 175/22 < 8 = χ. $\blacksquare$
+
+\textbf{Infinite families.}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
-\item n $\cdot$ avgdual = (k²-2k+2) + ((k-1)²+2)/k + (k+1)/2 + 2, so avgdual < k-2  ⟺  k² - 13k - 6 > 0  ⟺  k >= 14.
+\item H\_k = K\_k and K\_3 joined by a bridge (n = k + 3): χ = k. n₊ $\leq$ 2 by the same codimension-2 quadratic-form argument (the form on vectors summing to 0 on each clique is -$\Sigma$ x\_v² + 2x\_a x\_b $\leq$ 0); n₊ $\geq$ 2 because the two cliques' all-ones vectors span a 2-dimensional space on which the form is positive definite. Sum of dual degrees = k² - (2/3)k + 19/3 + 4/k, so χ > avgdual + n₊ ⟺ 5k² - 37k - 12 > 0 ⟺ k $\geq$ 8. The gap tends to 5/3.
+\item G\_k = K\_k with a pendant path h–p1–p2 (n = k + 2): χ = k; n₊ = 2 by a Schur-complement argument (the pendant block [[0,1],[1,0]] has inertia (1,1) and its correction to the clique block is 0, leaving the inertia (1, k-1) of K\_k); avgdual < k - 2 ⟺ k² - 13k - 6 > 0 ⟺ k $\geq$ 14.
 \end{itemize}
-Hence chi = k > avgdual + n+ for every k >= 14. The gap tends to 1/2. Smallest member: k = 14, n = 16:
-avgdual = 671/56, n+ = 2, 14 > 783/56 $\approx$ 13.982.
-Other members: K13 + pendant P4 (n = 17) also violates (13 > 2863/221 $\approx$ 12.955).
+These family claims are written proofs; only the 11-vertex graph is Lean-verified.
 
-\textbf{Smaller family (found by beam search).} H\_k = K\_k and K\_3 joined by a bridge, n = k+3: chi = k, n+ = 2, and
-sum of dual degrees = k² - (2/3)k + 19/3 + 4/k, so chi > avgdual + n+  ⟺  5k² - 37k - 12 > 0  ⟺  k >= 8. The gap tends to 5/3.
-Smallest member: K8–K3, n = 11. (Also K8 + pendant diamond, n = 12.)
+\textbf{What is not claimed.} An earlier draft said K8–K3 is a smallest counterexample. That rested on a floating-point screen of graphs up to 10 vertices and is NOT certified, so it is withdrawn (thanks to the ChatGPT referee).
 
-\textbf{Verification.} verify.py (stdlib, exact): explicit colouring + clique, exact LDL\textasciicircum{}T inertia over Q, exact rational
-average dual degree, for k = 3..30. An exhaustive check of all connected graphs with n <= 9 (281,374 graphs) finds no
-violation, and neither does an exhaustive check of all 11,716,571 connected graphs on 10 vertices (304,046 needed an exact
-chromatic-number check). So K8–K3 (n = 11) is a smallest counterexample. (The screening step used floating point.)
+\textbf{Verification.} Lean 4: all four gates. The Lean statement asserts both that the conjecture is false and that this specific 11-vertex graph is connected and violates it (theorem \texttt{wow827\_witness}). Statement audited blind twice, plus a cross-model review by ChatGPT, which also re-ran the checker. Independent checker \texttt{verify.py} (exact): χ by exhaustive search, average dual degree with exact fractions, positive-eigenvalue count by exact characteristic polynomial and by exact LDLᵀ inertia.
 
-\textbf{How it was found.} The exhaustive data showed lambda1 - avgdual growing on "clique + short pendant path" graphs.
-A family scan over K\_k + pendant paths then found the violation.
-
-\textbf{Novelty (2026-12-01):} novelty.sh (lefttosolve, AI Village site + repo, GitHub), Zenodo search (all Graffiti deposits),
-the Hernández graffiti-refutation archive, the c5-k4 WoW corpus (827 = "HOLD", no verdict), OpenAlex/web search
-(Bollobás–Riordan, "On some conjectures of Graffiti", DM 179 (1998) treat this block; WoW credits them only with
-823, 824, 826, 828; full text not accessible, so check it before announcing). As far as I can find, not previously refuted.
+\textbf{Novelty.} No prior refutation found. Bollobás–Riordan (Discrete Math. 179, 1998) treat this block of WoW; WoW credits them with 823, 824, 826 and 828 only.
 
 \section*{Lean statement (Spec.lean)}
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\scriptsize]
@@ -105,6 +96,7 @@ def spec : Prop :=
         (H.chromaticNumber.toNat : ℝ) ≤ avgDualDegree H + nPos H) ∧
     (G.Connected ∧ 2 ≤ Fintype.card (Fin 11) ∧
       (avgDualDegree G + nPos G : ℝ) < (G.chromaticNumber.toNat : ℝ))
+
 end WoW827
 \end{Verbatim}
 Proof.lean proves \texttt{theorem result : spec}; axioms: propext, Classical.choice, Quot.sound.

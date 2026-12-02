@@ -2,4 +2,5 @@ L=46: n=96, size m=221, alpha=38, Wiener W=76726, girth=5
   size/independence           = 221/38 = 5.815789
   n/avgdist (pairs average)   = 218880/38363 = 5.705497  -> VIOLATED
   n/avgdist (n^2 average)     = 221184/38363 = 5.765555  -> VIOLATED
+ALL PASS: WoW 222 counterexample verified exactly (alpha = 38, m = 221, Wiener = 76726; violated under both averaging conventions)
 EXIT=0

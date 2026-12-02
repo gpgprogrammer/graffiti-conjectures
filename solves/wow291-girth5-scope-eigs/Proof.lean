@@ -4,9 +4,10 @@
   scope = largest minus smallest positive adjacency eigenvalue; size = number of edges;
   Gravity(u,v) = deg(u) deg(v) / ((n-1) dist(u,v)) (WoW 348), mean over ordered pairs of distinct vertices.
   Girth >= 5: no 3-cycles and no 4-cycles (adjacency form).
-  Connectedness is the source's own convention, WoW p. 2: "All conjectures are restricted to graphs in
-  which all involved concepts are well defined, so for example conjectures involving distance are only
-  for connected graphs." Gravity is defined through distance (WoW 348), so 291 concerns connected graphs.
+  NO connectedness hypothesis: the theorem holds for every finite simple graph of girth >= 5. For a
+  disconnected graph the gravity of a pair in different components is 0, exactly as in WoW 348
+  ("0 if u and v are in different components"); Lean's dist = 0 and x / 0 = 0 give the same value.
+  (WoW p. 2 restricts distance conjectures to connected graphs; this statement covers both readings.)
   Normalisation: mean gravity divides by n(n-1) (distinct pairs). The n^2 "mean matrix entry" reading
   gives a smaller mean, hence a larger right-hand side, so this statement implies that reading.
   n >= 2 only excludes K1, which has no positive eigenvalue (the statement is empty there).
@@ -135,7 +136,7 @@ lemma sum_offDiag_mul (f : V → ℝ) :
 
 /-- **WoW 291.** For a connected graph with `n ≥ 2` vertices and girth ≥ 5, any two positive adjacency
 eigenvalues differ by at most `size / mean gravity` (so the scope of the positive eigenvalues is at most that). -/
-theorem wow291 (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
+theorem wow291 (h2 : 2 ≤ Fintype.card V)
     (hC3 : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj a c)
     (hC4 : ∀ a b c d, G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a = c ∨ b = d)
     (i j : V) (hi : 0 < eig G i) (hj : 0 < eig G j) :
@@ -175,8 +176,11 @@ theorem wow291 (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
   have hgrav : ∀ p ∈ (univ : Finset V).offDiag,
       gravity G p.1 p.2 ≤ ((G.degree p.1 : ℝ) * (G.degree p.2 : ℝ)) / (n - 1) := by
     intro p hp
-    obtain ⟨-, -, hne⟩ := Finset.mem_offDiag.1 hp
-    have hd : (1 : ℝ) ≤ (G.dist p.1 p.2 : ℝ) := by exact_mod_cast hG.pos_dist_of_ne hne
+    by_cases hd0 : G.dist p.1 p.2 = 0
+    · -- different components: the gravity entry is 0 (WoW 348), and Lean's x / 0 = 0 agrees
+      have : gravity G p.1 p.2 = 0 := by unfold gravity; simp [hd0]
+      rw [this]; positivity
+    have hd : (1 : ℝ) ≤ (G.dist p.1 p.2 : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hd0
     unfold gravity
     apply div_le_div_of_nonneg_left (by positivity) hn1
     nlinarith
@@ -195,15 +199,17 @@ theorem wow291 (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
           have : S ^ 2 / n ≤ ∑ v, (G.degree v : ℝ) ^ 2 := by rw [div_le_iff₀ hn0]; linarith
           linarith
   -- positivity of mean gravity: there is an edge
+  -- a positive eigenvalue forces an edge (with no edges every eigenvalue is 0)
   obtain ⟨a, b, hab⟩ : ∃ a b, G.Adj a b := by
-    obtain ⟨a, b, hne⟩ : ∃ a b : V, a ≠ b := by
-      by_contra h; push Not at h
-      have : Fintype.card V ≤ 1 := Fintype.card_le_one_iff.2 h
-      omega
-    obtain ⟨p⟩ := hG.preconnected a b
-    cases p with
-    | nil => exact absurd rfl hne
-    | cons h _ => exact ⟨_, _, h⟩
+    by_contra h; push Not at h
+    have h0 : ∀ v, ∑ w ∈ G.neighborFinset v, G.degree w ≤ 0 := by
+      intro v
+      have : G.neighborFinset v = ∅ := by
+        ext w; simp only [SimpleGraph.mem_neighborFinset, Finset.notMem_empty, iff_false]; exact h v w
+      simp [this]
+    have := eig_sq_le G 0 h0 i
+    simp at this
+    nlinarith
   have hgpos : 0 < ∑ p ∈ (univ : Finset V).offDiag, gravity G p.1 p.2 := by
     apply Finset.sum_pos'
     · intro p _; unfold gravity; positivity
@@ -211,7 +217,7 @@ theorem wow291 (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
       unfold gravity
       have h1 : 0 < G.degree a := (G.degree_pos_iff_exists_adj a).2 ⟨b, hab⟩
       have h2' : 0 < G.degree b := (G.degree_pos_iff_exists_adj b).2 ⟨a, hab.symm⟩
-      have hd : 0 < G.dist a b := hG.pos_dist_of_ne hab.ne
+      have hd : 0 < G.dist a b := by rw [SimpleGraph.dist_eq_one_iff_adj.2 hab]; norm_num
       positivity
   have hmean : 0 < meanGravity G := by unfold meanGravity; positivity
   have hmean_le : meanGravity G ≤ (S ^ 2 - S ^ 2 / n) / (n - 1) / (n * (n - 1)) := by
@@ -257,7 +263,7 @@ theorem wow291 (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
 set_option linter.unusedVariables false in
 /-- The statement proved in Proof.lean as `WoW291.wow291`. -/
 def spec : Prop :=
-  ∀ (hG : G.Connected) (h2 : 2 ≤ Fintype.card V)
+  ∀ (h2 : 2 ≤ Fintype.card V)
     (hC3 : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj a c)
     (hC4 : ∀ a b c d, G.Adj a b → G.Adj b c → G.Adj c d → G.Adj d a → a = c ∨ b = d)
     (i j : V) (hi : 0 < eig G i) (hj : 0 < eig G j),
