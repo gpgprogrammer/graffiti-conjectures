@@ -5,5 +5,5 @@
 <line x1="980" y1="150" x2="1060" y2="90"/><line x1="980" y1="150" x2="1090" y2="210"/><line x1="1060" y1="90" x2="1090" y2="210"/></g>
 <text x="60" y="120" font-family="Georgia, 'DejaVu Serif', serif" font-size="54" fill="#e6edf3">Solved Conjectures</text>
 <text x="60" y="170" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" fill="#8b949e">Proofs and counterexamples for Graffiti / Written on the Wall and arXiv conjectures</text>
-<text x="60" y="230" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#3fb950">18 results · 9 machine-checked in Lean 4 · every result independently re-checked in Python</text>
+<text x="60" y="230" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#3fb950">10 results · 6 machine-checked in Lean 4 · every result independently re-checked in Python</text>
 </svg>

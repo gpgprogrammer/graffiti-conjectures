@@ -1,0 +1,30 @@
+VERIFICATION RECORD — Graffiti WoW 718: mean dual degree - mean degree <= scope of degree (PRIOR ART: proved by J. Burghduff, WoW p.106)
+date: 2026-12-02T07:56:17-05:00
+source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 718, p.107; definitions from Brewster-Dinneen-Faber, Discrete Math. 147 (1995)
+main theorem(s): WoW718.wow718
+
+GATE 1 (blind statement-fidelity audit): PASS — FAITHFUL WITH NOTED INTERPRETATION
+  notes: Dual degree and scope match BDF 1995 glossary; isolated vertex convention dual=0 irrelevant for connected graphs; theorem has no connectivity hypothesis (stronger). Auditor noted WoW p.106 attributes the proof to Burghduff.
+GATE 2 (clean build, zero errors/warnings/sorry): PASS
+  toolchain: leanprover/lean4:v4.37.0-rc1
+  lean --version: Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+  Mathlib commit: 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+  command: cd solves/_leanproj && lake env lean ../wow718-dual-degree-scope/Proof.lean
+  compiler output:
+    'WoW718.wow718' depends on axioms: [propext, Classical.choice, Quot.sound]
+GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
+    propext, Classical.choice, Quot.sound
+GATE 4 (independent exact verify.py): PASS
+  last lines:
+    star 50 slack 48/25
+    star 100 slack 49/25
+    ALL PASS: 273193 connected graphs n<=9 (min slack 0); all graphs n<=8
+
+OVERALL: VERIFIED (all four gates passed)
+
+SHA-256:
+  d9ce380f8dd08def0f027edd67f6f6299499dda970b30f25baa67a3e58a73b0f  Proof.lean
+  835405dc38a0ba8d1f2876b45885b0f5137f0a3ad1c2f531cdda10bd97b27c7b  verify.py
+  7e60af8376d34e757d8aa6b6faa262d0f464a42a5d91d8bacd408aa8a20c9f9b  verify_output.txt
+  a6d1907c8c921d6aa79436a5183a3eff668f95ca92090a4aa40f58000d08d7b3  source_page106.png
+  ad8f4eb0c08105a3e654c66569f48f1611711da348ac6ccaa3ec6512848cac21  source_page107.png

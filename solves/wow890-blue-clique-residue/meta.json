@@ -15,7 +15,7 @@
   "verified_date": null,
   "statement_markdown": "For regular triangle-free G, the blue clique number is at least the residue of the complement of the blue graph.",
   "check_summary": "independent exact checker: see verify.py / verify_output.txt",
-  "user_number": "#7",
+  "user_number": "#6",
   "lean_verified": false,
   "gates": {
     "1_statement_audit": false,

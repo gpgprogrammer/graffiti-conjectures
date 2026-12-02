@@ -23,4 +23,4 @@ entry="$PWD/solves/wow222-girth5-size-alpha-counterexample"
 python3 "$entry/verify.py"
 ```
 
-Driver claude-opus-5-5. Your numbering: (excluded).
+Driver claude-opus-5-5. Your numbering: #10.

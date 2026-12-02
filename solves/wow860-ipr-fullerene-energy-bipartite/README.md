@@ -23,4 +23,4 @@ entry="$PWD/solves/wow860-ipr-fullerene-energy-bipartite"
 python3 "$entry/verify.py"
 ```
 
-Driver claude-opus-5-5. Your numbering: #9.
+Driver claude-opus-5-5. Your numbering: #7.

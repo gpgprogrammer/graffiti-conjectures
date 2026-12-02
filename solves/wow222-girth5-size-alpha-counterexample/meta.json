@@ -15,7 +15,7 @@
   "verified_date": null,
   "statement_markdown": "If girth ≥ 5 then size / independence ≤ n / average distance.",
   "check_summary": "independent exact checker: see verify.py / verify_output.txt",
-  "user_number": "(excluded)",
+  "user_number": "#10",
   "lean_verified": false,
   "gates": {
     "1_statement_audit": false,

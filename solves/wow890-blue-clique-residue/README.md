@@ -23,4 +23,4 @@ entry="$PWD/solves/wow890-blue-clique-residue"
 python3 "$entry/verify.py"
 ```
 
-Driver claude-opus-5-5. Your numbering: #7.
+Driver claude-opus-5-5. Your numbering: #6.

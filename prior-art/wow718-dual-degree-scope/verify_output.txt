@@ -1,0 +1,22 @@
+connected n=1: 1 OK
+connected n=2: 1 OK
+connected n=3: 2 OK
+connected n=4: 6 OK
+connected n=5: 21 OK
+connected n=6: 112 OK
+connected n=7: 853 OK
+connected n=8: 11117 OK
+connected n=9: 261080 OK
+all graphs n=1: 1 OK
+all graphs n=2: 2 OK
+all graphs n=3: 4 OK
+all graphs n=4: 11 OK
+all graphs n=5: 34 OK
+all graphs n=6: 156 OK
+all graphs n=7: 1044 OK
+all graphs n=8: 12346 OK
+star 5 slack 6/5
+star 10 slack 8/5
+star 50 slack 48/25
+star 100 slack 49/25
+ALL PASS: 273193 connected graphs n<=9 (min slack 0); all graphs n<=8

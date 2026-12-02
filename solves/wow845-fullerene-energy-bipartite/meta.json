@@ -15,7 +15,7 @@
   "verified_date": null,
   "statement_markdown": "The sum of positive eigenvalues of any fullerene is at most 1 + the order of a largest bipartite subgraph.",
   "check_summary": "independent exact checker: see verify.py / verify_output.txt",
-  "user_number": "#10",
+  "user_number": "#8",
   "lean_verified": false,
   "gates": {
     "1_statement_audit": false,
