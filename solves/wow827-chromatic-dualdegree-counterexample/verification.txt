@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 827 is false: chromatic number > average dual degree + number of positive eigenvalues for K8–K3 (one bridge), 11 vertices
-date: 2026-12-02T18:17:25-05:00
+date: 2026-12-02T19:05:04-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 827, p.159; dual degree per Brewster-Dinneen-Faber, Discrete Math. 147 (1995) glossary
 main theorem(s): WoW827.result, WoW827.wow827_witness, WoW827.wow827_false, WoW827.G_violates
 
@@ -18,7 +18,7 @@ GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
-GATE 4 (independent exact verify.py): PASS
+GATE 4 (independent checker verify.py; exact or numerical as stated in its header): PASS
   last lines:
     chi > avgdual + n+ : 8 > 175/22 = 7.954545454545454 -> True
     ALL PASS: WoW 827 counterexample verified exactly
@@ -27,8 +27,8 @@ GATE 4 (independent exact verify.py): PASS
 OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  ffc41f13f1ae7c4bc26e9627af927aff148fe74c97b8074e81f7204450114911  Proof.lean
-  eeae2c34a1544975dc710487a44d9b73c1be2109797c2c84c9f68e78696274f5  Spec.lean
+  5822900d1ead897008526d222dce2ed29b6002c53e0fce5da2d4eab395ea5bc7  Proof.lean
+  3c8a3c460a0dfcda29c4143a04450b29717af22355f2320ba68cbeb073fc6b70  Spec.lean
   ff2778217a5d2275963cd0688396a02e311ce111d55068e7b4e45b840d360a81  verify.py
   bed5f14ad45d3d51f945612609e70ec87a9b3c8bd4ccd62708d17e91490158db  verify_output.txt
   38c93c8d2a643da19b44d58647f9e5552efd39deeabe7213dc1a10df31a56e48  source_page159.png

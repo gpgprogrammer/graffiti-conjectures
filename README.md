@@ -6,6 +6,8 @@ This collection pairs each result with a short paper, an independent Python chec
 
 **Full report:** [report/report.pdf](report/report.pdf) — every statement, proof, gate record and prior-art note in one document. **Lean-verified only:** [report/lean-verified-results.pdf](report/lean-verified-results.pdf).
 
+**Cross-model review:** the statements and proofs were also refereed blind by ChatGPT (OpenAI). Public conversation records: [review 1](https://chatgpt.com/share/6b10b1f5-4574-83e9-ab9e-73430a8c6661) · [review 2](https://chatgpt.com/share/6b10b208-1184-83ea-bd81-dfc208faec3e).
+
 ## Paper Showcase
 
 <table>

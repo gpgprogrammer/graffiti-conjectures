@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 222 is false: size/α > n/average distance (Hoffman–Singleton graph + 46-vertex path)
-date: 2026-12-02T18:45:20-05:00
+date: 2026-12-02T19:06:37-05:00
 source: S. Fajtlowicz, Written on the Wall, conj. 222, p.74 (girth ≥ 5 section)
 main theorem(s): WoW222.result, WoW222.wow222_witness, WoW222.wow222_false
 
@@ -18,7 +18,7 @@ GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
-GATE 4 (independent exact verify.py): PASS
+GATE 4 (independent checker verify.py; exact or numerical as stated in its header): PASS
   last lines:
       n/avgdist (n^2 average)     = 221184/38363 = 5.765555  -> VIOLATED
     ALL PASS: WoW 222 counterexample verified exactly (alpha = 38, m = 221, Wiener = 76726; violated under both averaging conventions)
@@ -27,7 +27,7 @@ GATE 4 (independent exact verify.py): PASS
 OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  2c2128a4db30c337f4714a747192cb04e7b2f4a91a688073be36c029fb96fa45  Proof.lean
-  90c4dc315a2e4a9c235716614ba3a0a3e631d067cf1361a70dfb17524a1dbdd8  Spec.lean
+  3615a8682dc36c2cc686514e249bd641cba21934907842020b7704ec88b8b6a5  Proof.lean
+  45622894c306ecc0275c5a96b16afa6f326e3651a680b67a00168a74ff1d41d7  Spec.lean
   d30c3142346fab6c04c9936b0352ee8d2b75f85bca33b81ad2c17245bca233e8  verify.py
   81c1b92323649b029664767959c8dba97499c360ddd91acf0671f65b9c972170  verify_output.txt

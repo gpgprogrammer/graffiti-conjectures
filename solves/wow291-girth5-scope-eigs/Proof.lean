@@ -134,7 +134,7 @@ lemma sum_offDiag_mul (f : V → ℝ) :
   rw [Finset.diag_union_offDiag] at h3
   linarith
 
-/-- **WoW 291.** For a connected graph with `n ≥ 2` vertices and girth ≥ 5, any two positive adjacency
+/-- **WoW 291.** For every finite simple graph (connected or not) with `n ≥ 2` vertices and girth ≥ 5, any two positive adjacency
 eigenvalues differ by at most `size / mean gravity` (so the scope of the positive eigenvalues is at most that). -/
 theorem wow291 (h2 : 2 ≤ Fintype.card V)
     (hC3 : ∀ a b c, G.Adj a b → G.Adj b c → ¬ G.Adj a c)

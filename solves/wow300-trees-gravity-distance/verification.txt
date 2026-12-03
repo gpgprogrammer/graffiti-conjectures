@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 300: for trees, (mean distance)(mean gravity) <= n-1
-date: 2026-12-02T18:43:28-05:00
+date: 2026-12-02T19:03:17-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 300, p.80; gravity matrix defined in conjecture 348, p.84
 main theorem(s): WoW300.result, WoW300.wow300, WoW300.wow300_any_normalisation
 
@@ -18,7 +18,7 @@ GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
-GATE 4 (independent exact verify.py): PASS
+GATE 4 (independent checker verify.py; exact or numerical as stated in its header): PASS
   last lines:
     trees n=14: 3159 OK
     ALL PASS: 5446 trees n<=14; max LHS/(n-1) = 1 (1.0000) (equality case K2)

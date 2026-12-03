@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 291: girth >= 5 => scope of positive eigenvalues <= size / mean gravity
-date: 2026-12-02T18:43:08-05:00
+date: 2026-12-02T19:02:59-05:00
 source: S. Fajtlowicz, Written on the Wall, conjecture 291, p.79 (girth >= 5 section); gravity matrix conj. 348 p.84; scope per BDF 1995 glossary
 main theorem(s): WoW291.result, WoW291.wow291, WoW291.eig_sq_le, WoW291.sum_nbr_deg_le
 
@@ -16,7 +16,7 @@ GATE 2 (clean build, zero errors/warnings/sorry): PASS
 GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
-GATE 4 (independent exact verify.py): PASS
+GATE 4 (independent checker verify.py; exact or numerical as stated in its header): PASS
   last lines:
     n=12: 8167 connected girth>=5 graphs OK
     ALL PASS: 21284 (graph, convention) checks; minimum slack 1.000000 at A_ (n=2, denominator 2)
@@ -25,7 +25,7 @@ GATE 4 (independent exact verify.py): PASS
 OVERALL: VERIFIED (all four gates passed)
 
 SHA-256:
-  27f3f1a0171f53d9a67b29abf191d362695930c51f52b8eae6ca168f561efb41  Proof.lean
+  0135a6342fcb3170163f363cfd29d48b6afe81a31b929cb3787065689a33d68c  Proof.lean
   84e97ef5ef6764c14e91cfd539d6df21dc6e4d90893cc8bf8ec6030c2d39f24c  Spec.lean
   1133bf0bb85e01950f068e6199da813ec9cfcc48e6d692b65b5438b63fd36c17  verify.py
   f64a3dd9cc5d9eedbf0348d068eef73619504daa4f255c46b03f61769bebb47a  verify_output.txt

@@ -50,7 +50,9 @@ These family claims are written proofs; only the 11-vertex graph is Lean-verifie
 /-
   Graffiti, "Written on the Wall" (S. Fajtlowicz), conjecture 827 (p. 159, Feb 1996), connected graphs:
     "Chromatic number of G is not more than its average dual degree plus the number of positive eigenvalues."
-  Dual degree of v = mean degree of the neighbours of v; eigenvalues are those of the adjacency matrix.
+  Dual degree of v = mean degree of the neighbours of v (defined for vertices of nonzero degree; every vertex
+  of a connected graph with n >= 2 has one); eigenvalues are those of the adjacency matrix, and `nPos` counts
+  positive eigenvalues WITH multiplicity (counting distinct values instead could only lower the right side).
   COUNTEREXAMPLE: K₈ and K₃ joined by one edge (11 vertices): χ = 8 > 131/22 + 2.
 -/
 import Mathlib

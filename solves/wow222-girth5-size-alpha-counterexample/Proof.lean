@@ -9,6 +9,9 @@
   n = 96, m = 221, α = 38, Wiener index W = 76726 (sum over ordered pairs = 153452), so
       m/α = 221/38 ≈ 5.8158  >  n/avgdist = 96·(96·95)/153452 ≈ 5.7055.
 
+  `Conjecture222` has no n >= 2 hypothesis: for n = 1 Lean's x/0 = 0 makes the inequality read 0 <= 0, so
+  the extra case is harmless and cannot create a spurious refutation.
+
   Everything is proved in Lean; finite checks use `decide +kernel` (kernel reduction; no
   `native_decide`, no extra axioms).
   * girth ≥ 5: kernel-checked "no triangle" and "no 4-cycle" certificates on the neighbour table;

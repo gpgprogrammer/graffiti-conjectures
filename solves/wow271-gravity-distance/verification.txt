@@ -1,5 +1,5 @@
 VERIFICATION RECORD — Graffiti WoW 271: (mean gravity)(mean distance) <= sum of degrees
-date: 2026-12-02T18:43:51-05:00
+date: 2026-12-02T19:03:47-05:00
 source: S. Fajtlowicz, Written on the Wall (July 2004 version), conjecture 271, p.78; gravity matrix defined in conj. 348, p.84
 main theorem(s): WoW271.result, WoW271.wow271, WoW271.wow271_any_normalisation
 
@@ -18,7 +18,7 @@ GATE 3 (#print axioms ⊆ {propext, Classical.choice, Quot.sound}): PASS
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
     propext, Classical.choice, Quot.sound
-GATE 4 (independent exact verify.py): PASS
+GATE 4 (independent checker verify.py; exact or numerical as stated in its header): PASS
   last lines:
     n=9 connected graphs=261080 OK
     ALL PASS; max LHS/RHS = 1/2 (0.5000)
