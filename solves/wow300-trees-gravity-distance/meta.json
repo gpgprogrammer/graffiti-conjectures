@@ -11,7 +11,7 @@
   "plain_english_summary": "Excluding the diagonal and Cauchy–Schwarz give mean gravity ≤ 4(n−1)/n²; mean distance ≤ n−1; (n−2)² ≥ 0 finishes.",
   "main_theorem_name": "WoW300.wow300",
   "lean_version": "4.37.0-rc1",
-  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "mathlib_revision": null,
   "verified_date": "2026-12-02",
   "statement_markdown": "If G is a tree then (mean distance)(mean gravity) ≤ n − 1.",
   "check_summary": "independent exact checker: see verify.py / verify_output.txt",
@@ -29,6 +29,7 @@
     "Quot.sound"
   ],
   "why_not_lean": null,
+  "lean_conditional": false,
   "driver_model": "claude-opus-5-5",
   "referee_model": "claude (blind sub-agent auditor)"
 }
